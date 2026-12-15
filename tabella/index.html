@@ -68,13 +68,14 @@
         p21: R.num(r["Prezzo ott 2021"]), p25: R.num(r["Prezzo ott 2025"]), p26: R.num(r["Prezzo ott 2026"]), obs: r["Dato 2026"] === "osservato" };
     });
     // un prodotto una sola volta (la stessa carne bovina serve a più piatti)
-    var U = P.filter(function (d, i) { return P.findIndex(function (x) { return x.n === d.n; }) === i; });
+    var U = P.filter(function (d, i) { return P.findIndex(function (x) { return x.n === d.n && x.g === d.g; }) === i; });
     U.forEach(function (d) { d.v25 = (d.p26 / d.p25 - 1) * 100; d.v21 = (d.p26 / d.p21 - 1) * 100; });
     var top = U.slice().sort(function (a, b) { return b.v25 - a.v25; })[0];
     var top21 = U.slice().sort(function (a, b) { return b.v21 - a.v21; })[0];
-    var up = U.filter(function (d) { return d.v25 > 0.05; }).length;
+    var UN = U.filter(function (d, i) { return U.findIndex(function (x) { return x.n === d.n; }) === i; });
+    var up = UN.filter(function (d) { return d.v25 > 0.05; }).length;
 
-    d3.select("#title").text("Pranzo di Natale 2026: " + top.s.toLowerCase() + " sale di più (" + sgn(top.v25) + " sul 2025), " + up + " prodotti su " + U.length + " costano di più");
+    d3.select("#title").text("Pranzo di Natale 2026: " + top.s.toLowerCase() + " sale di più (" + sgn(top.v25) + " sul 2025), " + up + " prodotti su " + UN.length + " costano di più");
 
     var order = ["Antipasti", "Primi", "Secondi", "Dolce"];
     var html = '<table class="t"><thead><tr><th>Prodotto</th><th>Natale 2026<br>(stima)</th><th>Sul 2025<br>(stima)</th><th>Sul 2021<br>(stima)</th></tr></thead><tbody>';
