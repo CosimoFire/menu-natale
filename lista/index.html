@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La lista della spesa di Natale – Radar QN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,700&display=swap">
+<link rel="stylesheet" href="../assets/radar.css">
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="../assets/radar.js"></script>
+<style>
+  .seg { display: flex; gap: 6px; margin: 18px 0 0; flex-wrap: wrap; }
+  .seg button { font: inherit; font-size: 13px; font-weight: 600; color: var(--ink-2); background: transparent; border: 1px solid var(--rule); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+  .seg button[aria-pressed="true"] { color: var(--on-dark); background: var(--blue); border-color: var(--blue); }
+  .shop { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 20px; margin-top: 16px; align-items: start; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; background: var(--rule); border-radius: 14px; padding: 8px; }
+  .card { background: var(--tip-bg); border: 2px solid transparent; border-radius: 10px; padding: 10px 6px 10px; text-align: center; cursor: pointer; font: inherit; color: var(--ink); display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; }
+  .card:hover { border-color: var(--grey-light); }
+  .card[aria-pressed="true"] { border-color: var(--blue); }
+  .card svg { width: 44px; height: 44px; stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+  .card .nm { font-size: 12px; line-height: 1.2; min-height: 29px; display: flex; align-items: center; }
+  .pill { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; font-variant-numeric: tabular-nums; }
+  .pill.t0 { background: var(--grey-5); color: var(--ink); }
+  .pill.t1 { background: var(--blue-5); color: #132856; }
+  .pill.t2 { background: var(--red-5); color: #440909; }
+  .pill.t3 { background: var(--red-2); color: #fff; }
+  .pad { background: var(--tip-bg); border: 1px solid var(--rule); border-radius: 6px; padding: 12px 14px 14px; position: sticky; top: 8px; }
+  .pad.over { outline: 2px dashed var(--blue); }
+  .pad h2 { font-family: var(--serif); font-size: 18px; font-weight: 700; font-style: italic; margin: 0; display: flex; justify-content: space-between; align-items: center; }
+  .pad h2 button { font: inherit; font-size: 12px; font-style: normal; font-weight: 600; background: transparent; color: var(--ink); border: 1px solid var(--grey-light); border-radius: 999px; padding: 3px 10px; cursor: pointer; }
+  .empty { margin-top: 12px; border: 1.5px dashed var(--grey-light); border-radius: 8px; padding: 22px 12px; text-align: center; font-family: var(--serif); font-style: italic; font-size: 14px; color: var(--ink-2); }
+  .rows { margin: 8px 0 0; padding: 0; list-style: none; font-size: 13px; }
+  .rows li { display: flex; justify-content: space-between; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
+  .rows .q { color: var(--ink-2); font-size: 12px; }
+  .sum { margin-top: 10px; font-size: 13px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+  .sum b { font-size: 22px; letter-spacing: -0.02em; }
+  .sum .d { font-weight: 700; color: var(--red); }
+  .addall { margin-top: 10px; font: inherit; font-size: 12px; font-weight: 600; background: transparent; color: var(--blue); border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+  .stats > div { border-top: 2px solid var(--blue); padding-top: 8px; }
+  .stats b { display: block; font-size: 26px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .stats span { font-size: 12px; color: var(--ink-2); line-height: 1.35; display: block; }
+  .quote { border-left: 2px solid var(--blue); padding-left: 10px; font-size: 13px; color: var(--ink-2); margin: 20px 0 0; line-height: 1.45; }
+  @media (max-width: 639px) { .shop { grid-template-columns: 1fr; } .pad { position: static; } .stats { grid-template-columns: 1fr; gap: 10px; } }
+</style>
+</head>
+<body>
+<main class="radar">
+  <header>
+    <h1 class="r-title">La lista della spesa di Natale, prodotto per prodotto</h1>
+    <p class="r-sub">Tocca o trascina nella lista i prodotti del pranzo per 6 persone e guarda quanto costano oggi rispetto a prima.</p>
+  </header>
+
+  <div class="seg" role="group" aria-label="Confronta con">
+    <button type="button" data-b="25" aria-pressed="true">Rispetto al 2025</button>
+    <button type="button" data-b="21" aria-pressed="false">Rispetto al 2021</button>
+  </div>
+
+  <div class="shop">
+    <div class="grid" id="grid" role="group" aria-label="Prodotti"></div>
+    <aside class="pad" id="pad">
+      <h2>Lista della spesa <button type="button" id="clear">Svuota</button></h2>
+      <div id="padbody"></div>
+    </aside>
+  </div>
+
+  <p class="quote" id="quote"></p>
+
+  <div class="stats" id="stats"></div>
+
+  <footer class="r-foot">
+    <span>Fonte: Osservaprezzi MIMIT (Bologna), indici IPCA ISTAT via Eurostat, Eurostat (gas), volantino Conad (cappone)</span>
+    <span>Elaborazione Radar – QN</span>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var R = Radar, fmt = R.fmt, f2 = function (v) { return fmt(v, 2); }, f1 = function (v) { return fmt(v, 1); };
+  var sgn = function (v) { return (v > 0 ? "+" : v < 0 ? "−" : "") + f1(Math.abs(v)) + "%"; };
+  var SHORT = { "Carne bovina, primo taglio": "Carne bovina (ragù e arrosto)", "Carne suina con osso": "Carne suina (ragù)", "Stracchino o crescenza": "Stracchino",
+    "Panettone industriale": "Panettone", "Gas per cucinare": "Gas per cucinare", "Pasta di semola": "Pasta", "Passata di pomodoro": "Passata",
+    "Mele Golden": "Mele", "Pane fresco": "Pane", "Parmigiano Reggiano": "Parmigiano", "Cappone": "Cappone per il brodo", "Acqua minerale": "Acqua", "Vino da tavola": "Vino" };
+  var ICON = {
+    "Prosciutto crudo": '<path d="M7 24c0-8 7-13 17-13 9 0 15 5 15 12 0 8-8 13-18 13-8 0-14-5-14-12z" style="fill:var(--red-4)"/><path d="M13 20c5-4 12-4 18 0" fill="none"/><path d="M35 32l7 6" fill="none"/><circle cx="43" cy="39" r="2.6" style="fill:var(--grey-5)"/>',
+    "Prosciutto cotto": '<rect x="8" y="12" width="32" height="24" rx="9" style="fill:var(--red-5)"/><path d="M16 22h16M16 28h10" fill="none"/>',
+    "Stracchino o crescenza": '<rect x="7" y="17" width="34" height="18" rx="5" style="fill:var(--blue-5)"/><path d="M7 25h34" fill="none"/><circle cx="16" cy="30" r="1.6" style="fill:var(--blue-3)"/><circle cx="28" cy="21" r="1.6" style="fill:var(--blue-3)"/>',
+    "Parmigiano Reggiano": '<path d="M6 34L40 18v16z" style="fill:var(--grey-5)"/><path d="M6 34l34-5" fill="none"/><circle cx="26" cy="29" r="2" style="fill:var(--grey-3)"/><circle cx="34" cy="25" r="1.5" style="fill:var(--grey-3)"/>',
+    "Cappone": '<ellipse cx="22" cy="29" rx="15" ry="10" style="fill:var(--red-5)"/><circle cx="35" cy="17" r="5.5" style="fill:var(--red-5)"/><path d="M40 16l5 2-5 2z" style="fill:var(--blue-3)"/><path d="M34 12l1-5 3 5z" style="fill:var(--red-3)"/><path d="M19 39v5M27 39v5" fill="none"/>',
+    "Pasta di semola": '<path d="M7 24h34c0 10-7 17-17 17S7 34 7 24z" style="fill:var(--blue-5)"/><path d="M12 24c2-8 8-11 12-11s10 3 12 11z" style="fill:var(--red-5)"/><path d="M16 20c3-4 13-4 16 0" fill="none"/>',
+    "Carne bovina, primo taglio": '<path d="M9 24c0-9 8-14 18-13 9 1 13 8 12 15-1 8-10 12-19 10C13 34 9 30 9 24z" style="fill:var(--red-4)"/><circle cx="27" cy="24" r="5" style="fill:var(--grey-5)"/>',
+    "Carne suina con osso": '<path d="M10 20c0-7 7-10 15-9 9 1 14 7 12 14-2 8-12 12-20 8-5-3-7-8-7-13z" style="fill:var(--red-5)"/><path d="M33 32l8 8" fill="none"/><circle cx="42" cy="41" r="2.6" style="fill:var(--grey-5)"/>',
+    "Passata di pomodoro": '<rect x="13" y="10" width="22" height="30" rx="6" style="fill:var(--red-5)"/><rect x="15" y="6" width="18" height="6" rx="2" style="fill:var(--grey-4)"/><rect x="13" y="20" width="22" height="12" style="fill:var(--red-3)"/>',
+    "Patate": '<ellipse cx="18" cy="29" rx="11" ry="8" transform="rotate(-20 18 29)" style="fill:var(--grey-5)"/><ellipse cx="31" cy="22" rx="10" ry="7" transform="rotate(25 31 22)" style="fill:var(--grey-4)"/><circle cx="15" cy="28" r="1" style="fill:var(--ink)"/><circle cx="33" cy="22" r="1" style="fill:var(--ink)"/>',
+    "Mele Golden": '<path d="M24 14c-8-5-16 1-15 11 1 9 8 17 15 14 7 3 14-5 15-14 1-10-7-16-15-11z" style="fill:var(--red-3)"/><path d="M24 14c0-4 1-7 4-9" fill="none"/><path d="M26 9c4-3 8-2 9 0-3 3-7 3-9 0z" style="fill:var(--grey-3)"/>',
+    "Pane fresco": '<path d="M6 28c0-9 8-15 18-15s18 6 18 15c0 5-4 7-8 7H14c-4 0-8-2-8-7z" style="fill:var(--grey-5)"/><path d="M16 20l4 7M24 18l4 8M32 20l3 6" fill="none"/>',
+    "Panettone industriale": '<path d="M10 22c0-9 6-14 14-14s14 5 14 14z" style="fill:var(--red-5)"/><rect x="8" y="22" width="32" height="18" rx="2" style="fill:var(--blue-3)"/><path d="M14 26v10M20 26v10M26 26v10M32 26v10" style="stroke:var(--blue-5)" fill="none"/>',
+    "Spumante": '<rect x="19" y="6" width="10" height="6" rx="2" style="fill:var(--grey-3)"/><path d="M20 12h8v6l4 6v18H16V24l4-6z" style="fill:var(--blue-2)"/><rect x="17" y="30" width="14" height="8" style="fill:var(--blue-5)"/>',
+    "Vino da tavola": '<path d="M14 8h20c0 12-3 18-10 18S14 20 14 8z" style="fill:var(--red-3)"/><path d="M24 26v14M16 40h16" fill="none"/>',
+    "Acqua minerale": '<rect x="20" y="5" width="8" height="5" rx="1.5" style="fill:var(--grey-3)"/><path d="M19 10h10l4 7v23c0 2-2 3-4 3H19c-2 0-4-1-4-3V17z" style="fill:var(--blue-5)"/><path d="M15 27c4-3 8 3 12 0s5-1 6 0" fill="none" style="stroke:var(--blue-3)"/>',
+    "Gas per cucinare": '<rect x="7" y="24" width="34" height="16" rx="3" style="fill:var(--grey-5)"/><path d="M24 6c5 5 7 8 4 11-1 2-3 2-4 0-3 1-5-2-3-5 1-2 3-3 3-6z" style="fill:var(--red-3)"/><path d="M14 32h20" fill="none"/>'
+  };
+
+  R.loadCSV("../data/menu-natale.csv").then(function (rows) {
+    var P = rows.map(function (r, i) {
+      return { id: i, n: r["Prodotto"], s: SHORT[r["Prodotto"]] || r["Prodotto"], q: r["Quantità"] + " " + r["Unità"],
+        c21: R.num(r["Costo ott 2021 (€)"]), c25: R.num(r["Costo ott 2025 (€)"]), c26: R.num(r["Costo ott 2026 (€)"]) };
+    });
+    var T = { c21: d3.sum(P, function (d) { return d.c21; }), c25: d3.sum(P, function (d) { return d.c25; }), c26: d3.sum(P, function (d) { return d.c26; }) };
+    var base = "25", sel = [];
+    var chg = function (d) { return d.c26 / d["c" + base] - 1; };
+    var tier = function (v) { var p = v * 100, a = base === "25" ? [0.05, 5, 15] : [0.05, 10, 30]; return p <= 0 ? "t0" : p < a[1] ? "t1" : p < a[2] ? "t2" : "t3"; };
+    var byId = function (id) { return P.filter(function (d) { return d.id === id; })[0]; };
+
+    var grid = d3.select("#grid");
+    var cards = grid.selectAll("button").data(P).join("button").attr("class", "card").attr("type", "button").attr("draggable", "true").attr("aria-pressed", "false")
+      .on("click", function (ev, d) { toggle(d.id); })
+      .on("dragstart", function (ev, d) { ev.dataTransfer.setData("text/plain", String(d.id)); ev.dataTransfer.effectAllowed = "copy"; });
+    cards.append("svg").attr("viewBox", "0 0 48 48").attr("aria-hidden", "true").html(function (d) { return ICON[d.n] || ""; });
+    cards.append("span").attr("class", "nm").text(function (d) { return d.s; });
+    cards.append("span").attr("class", "pill");
+
+    function toggle(id) { var i = sel.indexOf(id); if (i < 0) sel.push(id); else sel.splice(i, 1); draw(); }
+    function draw() {
+      cards.attr("aria-pressed", function (d) { return sel.indexOf(d.id) >= 0 ? "true" : "false"; });
+      cards.select(".pill").attr("class", function (d) { return "pill " + tier(chg(d)); }).text(function (d) { return sgn(chg(d) * 100); });
+      var body = d3.select("#padbody");
+      if (!sel.length) {
+        body.html('<div class="empty">Trascina qui i prodotti<br>o toccali</div><button type="button" class="addall" id="all">Aggiungi tutto il menu</button>');
+        d3.select("#all").on("click", function () { sel = P.map(function (d) { return d.id; }); draw(); });
+        return;
+      }
+      var items = sel.map(byId), tb = d3.sum(items, function (d) { return d["c" + base]; }), t26 = d3.sum(items, function (d) { return d.c26; });
+      var yb = base === "25" ? "2025" : "2021", delta = t26 - tb, pc = t26 / tb - 1;
+      body.html('<ul class="rows">' + items.map(function (d) { return '<li><span>' + d.s + ' <span class="q">' + d.q + '</span></span><span>' + f2(d.c26) + ' €</span></li>'; }).join("") + '</ul>' +
+        '<div class="sum">Nel ' + yb + ' spendevi <b>' + f2(tb) + ' €</b><br>oggi spendi <b>' + f2(t26) + ' €</b><br><span class="d">' + (delta >= 0 ? "+" : "−") + f2(Math.abs(delta)) + ' € (' + sgn(pc * 100) + ')</span></div>');
+    }
+    d3.selectAll(".seg button").on("click", function () {
+      base = this.getAttribute("data-b");
+      d3.selectAll(".seg button").attr("aria-pressed", function () { return this.getAttribute("data-b") === base ? "true" : "false"; });
+      d3.select("#quote").text("Il confronto è con ottobre " + (base === "25" ? "2025" : "2021") + ". Ogni prodotto rientra in una categoria dell'indice dei prezzi ISTAT: la variazione è quella della categoria, non del singolo prodotto in un singolo negozio. Le cifre sono stime.");
+      draw();
+    });
+    d3.select("#clear").on("click", function () { sel = []; draw(); });
+    var pad = document.getElementById("pad");
+    pad.addEventListener("dragover", function (e) { e.preventDefault(); pad.classList.add("over"); });
+    pad.addEventListener("dragleave", function () { pad.classList.remove("over"); });
+    pad.addEventListener("drop", function (e) {
+      e.preventDefault(); pad.classList.remove("over");
+      var id = +e.dataTransfer.getData("text/plain"); if (!isNaN(id) && sel.indexOf(id) < 0) { sel.push(id); draw(); }
+    });
+    d3.select("#quote").text("Il confronto è con ottobre 2025. Ogni prodotto rientra in una categoria dell'indice dei prezzi ISTAT: la variazione è quella della categoria, non del singolo prodotto in un singolo negozio. Le cifre sono stime.");
+    d3.select("#stats").html(
+      '<div><b>' + f2(T.c26) + ' €</b><span>il costo stimato del menu per 6 persone a Bologna, a ottobre 2026</span></div>' +
+      '<div><b>' + sgn((T.c26 / T.c25 - 1) * 100) + '</b><span>rispetto a ottobre 2025, per lo stesso menu</span></div>' +
+      '<div><b>' + sgn((T.c26 / T.c21 - 1) * 100) + '</b><span>rispetto a ottobre 2021, per lo stesso menu</span></div>');
+    draw();
+  }).catch(function (e) { R.fail("#grid", e); });
+})();
+</script>
+</body>
+</html>
