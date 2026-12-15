@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>I prezzi del pranzo di Natale 2026 – Radar QN</title>
+<title>Il pranzo di Natale, voce per voce – Radar QN</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,700&display=swap">
@@ -39,7 +39,7 @@
 <body>
 <main class="radar">
   <header>
-    <h1 class="r-title" id="title">I prezzi del pranzo di Natale 2026</h1>
+    <h1 class="r-title" id="title">Il pranzo di Natale, voce per voce</h1>
     <p class="r-sub" id="sub">Prezzi medi italiani a ottobre 2026 e variazione rispetto a ottobre 2025 e a ottobre 2021</p>
   </header>
   <p class="stima"><b>Prezzi stimati.</b> Partono dall'ultima rilevazione disponibile (MIMIT, media delle province, ottobre 2026 o dicembre 2025) e sono riportati agli altri anni con gli indici ISTAT della categoria di prodotto. Non sono prezzi rilevati anno per anno.</p>
@@ -84,7 +84,7 @@
     var UN = U.filter(function (d, i) { return U.findIndex(function (x) { return x.n === d.n; }) === i; });
     var up = UN.filter(function (d) { return d.v25 > 0.05; }).length;
 
-    d3.select("#title").text("Pranzo di Natale 2026: " + top.s.toLowerCase() + " sale di più (" + sgn(top.v25) + " sul 2025), " + up + " prodotti su " + UN.length + " costano di più");
+    d3.select("#title").text("Il pranzo di Natale, voce per voce");
 
     var order = ["Antipasti", "Primi", "Secondi", "Dolce"];
     var html = '<table class="t"><thead><tr><th>Prodotto</th><th>Natale 2026<br>(stima)</th><th>Sul 2025<br>(stima)</th><th>Sul 2021<br>(stima)</th></tr></thead><tbody>';
