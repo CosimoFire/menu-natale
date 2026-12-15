@@ -47,12 +47,12 @@
   </figure>
 
   <figure class="r-chart" id="v21">
-    <p class="r-chart__head">Cosa è salito di più dal 2021</p>
-    <p class="r-chart__sub">Variazione del prezzo, ottobre 2026 su ottobre 2021</p>
+    <p class="r-chart__head">Prodotto per prodotto, portata per portata</p>
+    <p class="r-chart__sub">Variazione del prezzo dal 2021, ottobre 2026 su ottobre 2021</p>
   </figure>
 
   <figure class="r-chart" id="v25">
-    <p class="r-chart__head">E nell'ultimo anno</p>
+    <p class="r-chart__head">Gli stessi prodotti nell'ultimo anno</p>
     <p class="r-chart__sub">Variazione del prezzo, ottobre 2026 su ottobre 2025</p>
   </figure>
 
@@ -188,50 +188,61 @@
     });
 
     // ================= Variazioni per prodotto =================
+    var ORDER = ["Antipasti", "Primi", "Secondi", "Dolce", "Sulla tavola", "In cucina"];
     function hbars(id, base) {
       var host = document.getElementById(id);
       var tip = R.tooltip(host), clear = function () {};
       R.dismissOutside(host, function () { tip.hide(); clear(); });
-      var D = U.map(function (d) { return { d: d, v: d.p26 / d[base] - 1 }; }).sort(function (a, b) { return b.v - a.v; });
-      var top = D[0], yearLab = base === "p21" ? "2021" : "2025";
+      var D = [];
+      ORDER.forEach(function (k) {
+        D.push({ hdr: k });
+        P.filter(function (d) { return d.g === k; }).map(function (d) { return { d: d, v: d.p26 / d[base] - 1 }; })
+          .sort(function (a, b) { return b.v - a.v; }).forEach(function (q) { D.push(q); });
+      });
+      var B = D.filter(function (q) { return !q.hdr; });
+      var top = B.slice().sort(function (a, b) { return b.v - a.v; })[0], yearLab = base === "p21" ? "2021" : "2025";
       R.responsive(host, function (W, phase) {
         var narrow = R.isNarrow(W);
         var labW = narrow ? 96 : 120, row = 24, bh = 14, m = { top: 4, right: 56, bottom: 4, left: labW };
         var H = m.top + m.bottom + row * D.length, w = W - m.left - m.right;
-        var lo = Math.min(0, d3.min(D, function (q) { return q.v; })), hi = d3.max(D, function (q) { return q.v; });
+        var lo = Math.min(0, d3.min(B, function (q) { return q.v; })), hi = d3.max(B, function (q) { return q.v; });
         var x = d3.scaleLinear().domain([lo, hi]).range([0, w]), z = x(0);
         d3.select(host).select("svg").remove();
         var svg = d3.select(host).insert("svg", ".r-tip").attr("width", W).attr("height", H).attr("role", "img")
-          .attr("aria-label", "Grafico a barre: variazione dei prezzi da ottobre " + yearLab + " a ottobre 2026. Il rincaro maggiore è per " + top.d.s.toLowerCase() + " (" + sgn(top.v * 100) + ").");
-        svg.append("title").text("Variazione dei prezzi dei prodotti del menu, ottobre 2026 su ottobre " + yearLab);
+          .attr("aria-label", "Grafico a barre per portata: variazione dei prezzi da ottobre " + yearLab + " a ottobre 2026. Il rincaro maggiore è per " + top.d.s.toLowerCase() + " (" + sgn(top.v * 100) + ").");
+        svg.append("title").text("Variazione dei prezzi dei prodotti del menu per portata, ottobre 2026 su ottobre " + yearLab);
         var g = svg.append("g").attr("transform", "translate(" + m.left + "," + m.top + ")");
-        var yy = function (i) { return i * row + (row - bh) / 2; };
-        g.append("g").selectAll("text").data(D).join("text").attr("class", "tick-label").attr("x", -labW).attr("y", function (q, i) { return yy(i) + bh / 2; })
-          .attr("dy", "0.35em").style("fill", function (q) { return q === top ? "var(--ink)" : null; }).style("font-weight", function (q) { return q === top ? 600 : null; })
-          .text(function (q) { return q.d.s; });
+        var yy = function (q) { return D.indexOf(q) * row + (row - bh) / 2; };
+        g.append("g").selectAll("text").data(D).join("text").attr("class", function (q) { return q.hdr ? "series-label" : "tick-label"; })
+          .attr("x", function (q) { return q.hdr ? -labW : -labW; }).attr("y", function (q) { return D.indexOf(q) * row + row / 2 + (q.hdr ? 3 : 0); }).attr("dy", "0.35em")
+          .style("fill", function (q) { return q.hdr || q === top ? "var(--ink)" : null; }).style("font-weight", function (q) { return q.hdr || q === top ? 600 : null; })
+          .text(function (q) { return q.hdr ? q.hdr : q.d.s + (q.d.use !== q.d.s && q.d.g !== "Sulla tavola" && q.d.g !== "In cucina" && q.d.g !== "Dolce" ? "" : ""); });
+        g.append("g").selectAll("line").data(D.filter(function (q) { return q.hdr; })).join("line").attr("class", "grid")
+          .attr("x1", -labW).attr("x2", w + m.right).attr("y1", function (q) { return D.indexOf(q) * row + 3.5; }).attr("y2", function (q) { return D.indexOf(q) * row + 3.5; })
+          .style("stroke", "var(--rule)");
         g.append("line").attr("class", "baseline").attr("x1", z + 0.5).attr("x2", z + 0.5).attr("y1", 0).attr("y2", row * D.length);
-        var bars = g.append("g").selectAll("path").data(D).join("path").attr("class", "mark")
+        var bars = g.append("g").selectAll("path").data(B).join("path").attr("class", "mark")
           .style("fill", function (q) { return q === top ? "var(--red)" : q.v < 0 ? "var(--grey-light)" : "var(--blue)"; });
-        function path(q, i, t) {
-          var ex = (x(q.v) - z) * t;
-          if (q.v >= 0) return R.barPathH(z + 1, yy(i), Math.max(0, ex - 1), bh, 2);
-          return "M" + z + "," + yy(i) + "h" + ex + "v" + bh + "h" + (-ex) + "Z";
+        function path(q, t) {
+          var ex = (x(q.v) - z) * t, y0 = yy(q);
+          if (q.v >= 0) return R.barPathH(z + 1, y0, Math.max(0, ex - 1), bh, 2);
+          return "M" + z + "," + y0 + "h" + ex + "v" + bh + "h" + (-ex) + "Z";
         }
         R.enter(bars, phase,
-          function (s) { s.attr("d", function (q, i) { return path(q, i, 0); }); },
-          function (s) { s.attrTween("d", function (q) { var i = D.indexOf(q); return function (t) { return path(q, i, t); }; }); });
-        var vals = g.append("g").selectAll("text").data(D).join("text").attr("class", "val-label mark").attr("dy", "0.35em")
-          .attr("x", function (q) { return (q.v >= 0 ? x(q.v) : z) + 7; }).attr("y", function (q, i) { return yy(i) + bh / 2; });
+          function (s) { s.attr("d", function (q) { return path(q, 0); }); },
+          function (s) { s.attrTween("d", function (q) { return function (t) { return path(q, t); }; }); });
+        var vals = g.append("g").selectAll("text").data(B).join("text").attr("class", "val-label mark").attr("dy", "0.35em")
+          .attr("x", function (q) { return (q.v >= 0 ? x(q.v) : z) + 7; }).attr("y", function (q) { return yy(q) + bh / 2; });
         vals.each(function (q) { R.countUp(d3.select(this), q.v * 100, sgn, phase); });
         clear = function () { bars.classed("is-dimmed", false); vals.classed("is-dimmed", false); };
-        g.append("g").selectAll("rect").data(D).join("rect").attr("class", "hit").attr("x", -labW).attr("width", W)
-          .attr("y", function (q, i) { return i * row; }).attr("height", row)
+        g.append("g").selectAll("rect").data(B).join("rect").attr("class", "hit").attr("x", -labW).attr("width", W)
+          .attr("y", function (q) { return D.indexOf(q) * row; }).attr("height", row)
           .on("pointerenter pointerdown", function (ev, q) {
             bars.classed("is-dimmed", function (s) { return s !== q; }); vals.classed("is-dimmed", function (s) { return s !== q; });
-            var i = D.indexOf(q), d = q.d, u = " " + d.up.replace("€", "€");
-            tip.show(R.tipHTML({ title: d.n, value: sgn(q.v * 100), unit: "su ottobre " + yearLab,
+            var d = q.d, u = " " + d.up;
+            tip.show(R.tipHTML({ title: d.n, value: sgn(q.v * 100), unit: "su ottobre " + yearLab + " · " + d.use.toLowerCase(),
               rows: [["Ott 2021", fmt(d.p21, d.p21 < 1 ? 3 : 2) + u], ["Ott 2025", fmt(d.p25, d.p25 < 1 ? 3 : 2) + u], ["Ott 2026", fmt(d.p26, d.p26 < 1 ? 3 : 2) + u]],
-              note: "Base: " + d.base }), Math.min(Math.max(x(q.v), z) + m.left, W - 20), yy(i) + m.top);
+              note: "Base: " + d.base }), Math.min(Math.max(x(q.v), z) + m.left, W - 20), yy(q) + m.top);
           })
           .on("pointerleave", function (ev) { if (ev.pointerType === "mouse") { tip.hide(); clear(); } });
       });
