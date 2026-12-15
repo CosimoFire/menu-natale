@@ -64,7 +64,7 @@
   <p class="r-note" id="nota"></p>
 
   <footer class="r-foot">
-    <span>Fonte: Osservaprezzi MIMIT (Bologna), indici IPCA ISTAT via Eurostat, Eurostat (gas), volantino Conad (cappone), Altroconsumo (panettone)</span>
+    <span>Fonte: Osservaprezzi MIMIT (Bologna), indici IPCA ISTAT via Eurostat, Eurostat (gas), volantino Conad (cappone), Maiora Solutions via Il Giorno, Dissapore e Linkiesta (panettone artigianale, Milano)</span>
     <span>Elaborazione Radar – QN</span>
   </footer>
 </main>
@@ -75,7 +75,7 @@
   var f0 = function (v) { return fmt(v, 0); }, f1 = function (v) { return fmt(v, 1); }, f2 = function (v) { return fmt(v, 2); };
   var sgn = function (v) { return (v > 0 ? "+" : v < 0 ? "−" : "") + f1(Math.abs(v)) + "%"; };
   var SHORT = { "Carne bovina, primo taglio": "Carne bovina", "Carne suina con osso": "Carne suina", "Stracchino o crescenza": "Stracchino",
-    "Panettone industriale": "Panettone", "Gas per cucinare": "Gas per cucinare", "Pasta di semola": "Pasta", "Passata di pomodoro": "Passata",
+    "Panettone artigianale": "Panettone", "Gas per cucinare": "Gas per cucinare", "Pasta di semola": "Pasta", "Passata di pomodoro": "Passata",
     "Cipolle bianche": "Cipolle", "Mele Golden": "Mele", "Pane fresco": "Pane", "Parmigiano Reggiano": "Parmigiano" };
 
   R.loadCSV("../data/menu-natale.csv").then(function (rows) {
