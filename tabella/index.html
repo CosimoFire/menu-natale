@@ -99,7 +99,7 @@
           : '<svg viewBox="0 0 48 48" aria-hidden="true" style="stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round">' + (window.RADAR_ICONS[d.n] || "") + '</svg>';
         html += '<tr><td><div class="p"><span class="ic' + (d.combo ? ' two' : '') + '">' + icon + '</span>' +
           '<span><b>' + d.s + '</b><small>' + d.use.toLowerCase() + '</small></span></div></td>' +
-          '<td class="pr' + (d.obs ? '' : ' est') + '"><b>' + fmt(d.p26, dec) + ' €</b><small>' + (UNIT[d.up] || d.up) + (d.obs ? ' · MIMIT' : ' · stimato') + '</small></td>' +
+          '<td class="pr' + (d.obs ? '' : ' est') + '"><b>' + fmt(d.p26, dec) + ' €</b><small>' + (UNIT[d.up] || d.up) + (d.obs ? '' : ' · stimato') + '</small></td>' +
           '<td class="' + cls(d.v25, d === top) + '">' + sgn(d.v25) + '</td>' +
           '<td class="' + cls(d.v21, d === top21) + '">' + sgn(d.v21) + '</td></tr>';
       });
