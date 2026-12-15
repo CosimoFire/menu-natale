@@ -64,7 +64,7 @@
   <p class="r-note" id="nota"></p>
 
   <footer class="r-foot">
-    <span>Fonte: Osservaprezzi MIMIT (media delle province rilevate), indici IPCA ISTAT via Eurostat, Eurostat (gas), petto di pollo al posto del cappone, Maiora Solutions via Il Giorno, Dissapore e Linkiesta (panettone artigianale, Milano)</span>
+    <span>Fonte: Osservaprezzi MIMIT (media delle province rilevate), indici IPCA ISTAT via Eurostat, Eurostat (gas), Maiora Solutions, media dei supermercati (panettone industriale)</span>
     <span>Elaborazione Radar – QN</span>
   </footer>
 </main>
@@ -75,7 +75,7 @@
   var f0 = function (v) { return fmt(v, 0); }, f1 = function (v) { return fmt(v, 1); }, f2 = function (v) { return fmt(v, 2); };
   var sgn = function (v) { return (v > 0 ? "+" : v < 0 ? "−" : "") + f1(Math.abs(v)) + "%"; };
   var SHORT = { "Carne bovina, primo taglio": "Carne bovina", "Carne suina con osso": "Carne suina", "Stracchino o crescenza": "Stracchino",
-    "Pollo (petto)": "Pollo", "Panettone artigianale": "Panettone artigianale", "Panettone industriale": "Panettone industriale", "Gas per cucinare": "Gas per cucinare", "Pasta di semola": "Pasta", "Passata di pomodoro": "Passata",
+    "Pollo (petto)": "Pollo", "Panettone industriale": "Panettone", "Gas per cucinare": "Gas per cucinare", "Pasta di semola": "Pasta", "Passata di pomodoro": "Passata",
     "Cipolle bianche": "Cipolle", "Mele Golden": "Mele", "Pane fresco": "Pane", "Parmigiano Reggiano": "Parmigiano" };
 
   R.loadCSV("../data/menu-natale.csv").then(function (rows) {
@@ -198,7 +198,7 @@
       var D = [];
       ORDER.forEach(function (k) {
         D.push({ hdr: k });
-        P.filter(function (d) { return d.g === k; }).map(function (d) { return { d: d, v: d.p26 / d[base] - 1 }; })
+        P.filter(function (d, i, arr) { return d.g === k && arr.findIndex(function (e) { return e.g === k && e.s === d.s; }) === i; }).map(function (d) { return { d: d, v: d.p26 / d[base] - 1 }; })
           .sort(function (a, b) { return b.v - a.v; }).forEach(function (q) { D.push(q); });
       });
       var B = D.filter(function (q) { return !q.hdr; });

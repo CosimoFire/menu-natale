@@ -77,7 +77,7 @@
   <div class="stats" id="stats"></div>
 
   <footer class="r-foot">
-    <span>Fonte: Osservaprezzi MIMIT (media delle province rilevate), indici IPCA ISTAT via Eurostat, Eurostat (gas), petto di pollo al posto del cappone, Maiora Solutions via Il Giorno, Dissapore e Linkiesta (panettone artigianale, Milano)</span>
+    <span>Fonte: Osservaprezzi MIMIT (media delle province rilevate), indici IPCA ISTAT via Eurostat, Eurostat (gas), Maiora Solutions, media dei supermercati (panettone industriale)</span>
     <span>Elaborazione Radar – QN</span>
   </footer>
 </main>
@@ -87,7 +87,7 @@
   var R = Radar, fmt = R.fmt, f2 = function (v) { return fmt(v, 2); }, f1 = function (v) { return fmt(v, 1); };
   var sgn = function (v) { return (v > 0 ? "+" : v < 0 ? "−" : "") + f1(Math.abs(v)) + "%"; };
   var SHORT = { "Carne bovina, primo taglio": "Carne bovina", "Carne suina con osso": "Carne suina", "Stracchino o crescenza": "Stracchino",
-    "Panettone artigianale": "Panettone artigianale", "Panettone industriale": "Panettone industriale", "Gas per cucinare": "Gas per cucinare", "Pasta di semola": "Pasta", "Passata di pomodoro": "Passata",
+    "Panettone industriale": "Panettone", "Gas per cucinare": "Gas per cucinare", "Pasta di semola": "Pasta", "Passata di pomodoro": "Passata",
     "Mele Golden": "Mele", "Pane fresco": "Pane", "Parmigiano Reggiano": "Parmigiano", "Pollo (petto)": "Pollo", "Acqua minerale": "Acqua", "Vino da tavola": "Vino" };
   var ICON = window.RADAR_ICONS;
 

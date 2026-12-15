@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I prezzi del pranzo di Natale 2026 – Radar QN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,700&display=swap">
+<link rel="stylesheet" href="../assets/radar.css">
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="../assets/radar.js"></script>
+<script src="../assets/icons.js"></script>
+<style>
+  .t { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 14px; }
+  .t th { font-size: 12px; font-weight: 600; color: var(--ink-2); text-align: right; padding: 0 0 6px 10px; border-bottom: 1px solid var(--ink); vertical-align: bottom; }
+  .t th:first-child { text-align: left; padding-left: 0; }
+  .t td { padding: 7px 0 7px 10px; border-bottom: 1px solid var(--rule); text-align: right; vertical-align: middle; white-space: nowrap; }
+  .t td:first-child { text-align: left; padding-left: 0; white-space: normal; }
+  .t tr.grp td { border-bottom: 1.5px solid var(--ink); padding: 16px 0 4px; font-family: var(--serif); font-style: italic; font-weight: 700; font-size: 17px; text-align: left; white-space: normal; }
+  .p { display: flex; align-items: center; gap: 10px; }
+  .p svg { width: 30px; height: 30px; flex: none; }
+  .p b { font-weight: 600; display: block; line-height: 1.2; }
+  .p small { display: block; color: var(--ink-2); font-size: 12px; line-height: 1.2; }
+  .pr b { font-weight: 700; }
+  .pr.est { color: var(--ink-2); }
+  .pr small { display: block; color: var(--ink-2); font-size: 11px; font-weight: 400; }
+  .v { font-weight: 700; min-width: 58px; }
+  .v.up { color: var(--blue); }
+  .v.top { color: var(--red); }
+  .v.dn { color: var(--ink-2); }
+  .r-note { font-size: 12px; color: var(--ink-2); line-height: 1.45; margin: 10px 0 0; }
+  @media (max-width: 479px) { .t { font-size: 13px; } .p svg { width: 26px; height: 26px; } .p { gap: 8px; } .t td, .t th { padding-left: 6px; } .p small { display: none; } }
+</style>
+</head>
+<body>
+<main class="radar">
+  <header>
+    <h1 class="r-title" id="title">I prezzi del pranzo di Natale 2026</h1>
+    <p class="r-sub" id="sub">Prezzi medi italiani a ottobre 2026 e variazione rispetto a ottobre 2025 e a ottobre 2021</p>
+  </header>
+
+  <figure class="r-chart" id="tab"></figure>
+  <p class="r-note" id="nota"></p>
+
+  <footer class="r-foot">
+    <span>Fonte: Osservaprezzi MIMIT (media delle province rilevate), indici IPCA ISTAT via Eurostat, Eurostat (gas), Maiora Solutions, media dei supermercati (panettone industriale)</span>
+    <span>Elaborazione Radar – QN</span>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var R = Radar, fmt = R.fmt;
+  var f0 = function (v) { return fmt(v, 0); };
+  var sgn = function (v) { return (v > 0 ? "+" : v < 0 ? "−" : "") + fmt(Math.abs(v), 1) + "%"; };
+  var SHORT = { "Carne bovina, primo taglio": "Carne bovina", "Carne suina con osso": "Carne suina", "Stracchino o crescenza": "Stracchino",
+    "Panettone industriale": "Panettone", "Gas per cucinare": "Gas per cucinare", "Pasta di semola": "Pasta", "Passata di pomodoro": "Passata",
+    "Mele Golden": "Mele", "Pane fresco": "Pane", "Parmigiano Reggiano": "Parmigiano", "Vino da tavola": "Vino", "Acqua minerale": "Acqua" };
+  var UNIT = { "€/kg": "al kg", "€/bottiglia": "a bottiglia", "€/confezione": "a confezione", "€/kWh": "al kWh" };
+
+  R.loadCSV("../data/menu-natale.csv").then(function (rows) {
+    var P = rows.map(function (r) {
+      return { n: r["Prodotto"], s: SHORT[r["Prodotto"]] || r["Prodotto"], use: r["Usato per"], g: r["Gruppo"], up: r["Unità del prezzo"],
+        p21: R.num(r["Prezzo ott 2021"]), p25: R.num(r["Prezzo ott 2025"]), p26: R.num(r["Prezzo ott 2026"]), obs: r["Dato 2026"] === "osservato" };
+    });
+    // un prodotto una sola volta (la stessa carne bovina serve a più piatti)
+    var U = P.filter(function (d, i) { return P.findIndex(function (x) { return x.n === d.n; }) === i; });
+    U.forEach(function (d) { d.v25 = (d.p26 / d.p25 - 1) * 100; d.v21 = (d.p26 / d.p21 - 1) * 100; });
+    var top = U.slice().sort(function (a, b) { return b.v25 - a.v25; })[0];
+    var top21 = U.slice().sort(function (a, b) { return b.v21 - a.v21; })[0];
+    var up = U.filter(function (d) { return d.v25 > 0.05; }).length;
+
+    d3.select("#title").text("Pranzo di Natale 2026: " + top.s.toLowerCase() + " sale di più (" + sgn(top.v25) + " sul 2025), " + up + " prodotti su " + U.length + " costano di più");
+
+    var order = ["Antipasti", "Primi", "Secondi", "Dolce"];
+    var html = '<table class="t"><thead><tr><th>Prodotto</th><th>Natale 2026</th><th>Sul 2025</th><th>Sul 2021</th></tr></thead><tbody>';
+    order.forEach(function (gr) {
+      var list = U.filter(function (d) { return d.g === gr; });
+      if (!list.length) return;
+      html += '<tr class="grp"><td colspan="4">' + gr + '</td></tr>';
+      list.forEach(function (d) {
+        var dec = d.p26 < 1 ? 3 : 2;
+        var cls = function (v, t) { return "v " + (t ? "top" : v < -0.05 ? "dn" : "up"); };
+        html += '<tr><td><div class="p"><svg viewBox="0 0 48 48" aria-hidden="true" style="stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round">' + (window.RADAR_ICONS[d.n] || "") + '</svg>' +
+          '<span><b>' + d.s + '</b><small>' + d.use.toLowerCase() + '</small></span></div></td>' +
+          '<td class="pr' + (d.obs ? '' : ' est') + '"><b>' + fmt(d.p26, dec) + ' €</b><small>' + (UNIT[d.up] || d.up) + '</small></td>' +
+          '<td class="' + cls(d.v25, d === top) + '">' + sgn(d.v25) + '</td>' +
+          '<td class="' + cls(d.v21, d === top21) + '">' + sgn(d.v21) + '</td></tr>';
+      });
+    });
+    html += '</tbody></table>';
+    var host = document.getElementById("tab"); host.innerHTML = html;
+
+    d3.select("#nota").text("In grigio i prezzi stimati: per quei prodotti MIMIT non ha ottobre 2026 e il prezzo parte da dicembre 2025, portato a ottobre 2026 con l'indice ISTAT della categoria. " +
+      "Le variazioni sono quelle degli indici dei prezzi ISTAT di categoria (base 2025=100 ricalcolata sul 2021), non del singolo prodotto. In rosso l'aumento maggiore. " +
+      "Il prezzo del panettone è la media dei supermercati rilevata da Maiora.");
+    R.responsive(host, function () {});
+  }).catch(function (e) { R.fail("#tab", e); });
+})();
+</script>
+</body>
+</html>
