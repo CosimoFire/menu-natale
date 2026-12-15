@@ -88,7 +88,8 @@
     if (R.reduced) bigNum.text(fe(T[2026]));
     else { bigNum.text(fe(0)); R.onFirstView(document.getElementById("big"), function () { R.countUp(bigNum, T[2026], fe, "play"); }); }
 
-    var nObs = P.filter(function (d) { return d.obs; }).length;
+    var U = P.filter(function (d, i) { return P.findIndex(function (x) { return x.n === d.n; }) === i; });
+    var nObs = U.filter(function (d) { return d.obs; }).length;
     d3.select("#nota").text("Sono stime. Il prezzo di ogni prodotto parte dall'ultima rilevazione disponibile (ottobre 2026 per " + nObs +
       " prodotti, dicembre 2025 o altra fonte per gli altri) ed è riportato agli altri anni con gli indici dei prezzi ISTAT della categoria. " +
       "Le quantità e i consumi di gas sono ipotesi della redazione; formaggi, olive e crostini non sono tutti nel paniere. Osservaprezzi segnala che i livelli " +
@@ -142,7 +143,7 @@
       var host = document.getElementById(id);
       var tip = R.tooltip(host), clear = function () {};
       R.dismissOutside(host, function () { tip.hide(); clear(); });
-      var D = P.map(function (d) { return { d: d, v: d.p26 / d[base] - 1 }; }).sort(function (a, b) { return b.v - a.v; });
+      var D = U.map(function (d) { return { d: d, v: d.p26 / d[base] - 1 }; }).sort(function (a, b) { return b.v - a.v; });
       var top = D[0], yearLab = base === "p21" ? "2021" : "2025";
       R.responsive(host, function (W, phase) {
         var narrow = R.isNarrow(W);
@@ -191,8 +192,8 @@
 
     // ================= Tabella dei prezzi =================
     var hostT = document.getElementById("prezzi");
-    var order = ["Antipasto", "Primo", "Primo e secondo", "Contorno e frutta", "Dolce", "Bevande", "Energia"];
-    var names = { "Antipasto": "Antipasto", "Primo": "Primo", "Primo e secondo": "Ragù e arrosto", "Contorno e frutta": "Contorno, frutta e pane", "Dolce": "Dolce", "Bevande": "Bevande", "Energia": "Energia per cucinare" };
+    var order = ["Antipasti", "Primi", "Secondi e contorni", "Dolce e frutta", "Bevande", "In cucina"];
+    var names = { "Antipasti": "Antipasti", "Primi": "Primi", "Secondi e contorni": "Secondi e contorni", "Dolce e frutta": "Dolce e frutta", "Bevande": "Bevande", "In cucina": "In cucina (energia per cucinare)" };
     var html = '<table class="r-tab"><thead><tr><th>Prodotto</th><th>Ott 2021</th><th>Ott 2025</th><th>Ott 2026</th><th class="src">Base</th></tr></thead><tbody>';
     order.forEach(function (gr) {
       var list = P.filter(function (p) { return p.g === gr; });
@@ -200,7 +201,7 @@
       html += '<tr class="grp"><td colspan="5">' + names[gr] + '</td></tr>';
       list.forEach(function (p) {
         var dec = p.p26 < 1 ? 3 : 2, cell = function (v, isLast) { return '<td' + (isLast ? ' class="last"' : '') + '>' + fmt(v, dec) + '</td>'; };
-        html += '<tr><td>' + p.n + ' <span class="u">' + p.up.replace("€/", "€ al ") + '</span></td>' + cell(p.p21, false) + cell(p.p25, false) + cell(p.p26, p.obs) +
+        html += '<tr><td>' + p.n + ' <span class="u">' + p.use.toLowerCase() + ' · ' + p.up.replace("€/", "€ al ") + '</span></td>' + cell(p.p21, false) + cell(p.p25, false) + cell(p.p26, p.obs) +
           '<td class="src">' + p.base + '</td></tr>';
       });
     });

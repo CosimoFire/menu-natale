@@ -1,18 +1,20 @@
 Prodotto;Usato per;Gruppo;Quantità;Unità;Unità del prezzo;Prezzo ott 2021;Prezzo ott 2025;Prezzo ott 2026;Ultima rilevazione usata;Dato 2026;Costo ott 2021 (€);Costo ott 2025 (€);Costo ott 2026 (€);Indice ISTAT/IPCA
-Prosciutto crudo;Antipasto;Antipasto;0,2;kg;€/kg;33,0268;38,8913;39,2000;MIMIT Bologna, ott 2026;osservato;6,605;7,778;7,840;CP01123
-Prosciutto cotto;Antipasto;Antipasto;0,2;kg;€/kg;21,4770;27,9694;29,1200;MIMIT Bologna, ott 2026;osservato;4,295;5,594;5,824;CP01125
-Stracchino o crescenza;Antipasto;Antipasto;0,3;kg;€/kg;9,1997;11,8165;11,6770;MIMIT Bologna, dic 2025;stimato;2,760;3,545;3,503;CP01145
-Parmigiano Reggiano;Antipasto (0,2 kg) e pasta (0,1 kg);Antipasto;0,3;kg;€/kg;21,9573;28,2031;27,8700;MIMIT Bologna, ott 2026;osservato;6,587;8,461;8,361;CP01145
-Cappone;Brodo;Primo;1;kg;€/kg;7,3967;9,6072;9,9000;Volantino Conad, dic 2026;stimato;7,397;9,607;9,900;CP011224
-Pasta di semola;Ragù;Primo;0,5;kg;€/kg;1,5080;1,8396;1,8211;MIMIT Bologna, dic 2025;stimato;0,754;0,920;0,911;CP01115
-Carne bovina, primo taglio;Ragù (0,5 kg) e arrosto (1 kg);Primo e secondo;1,5;kg;€/kg;20,8154;25,9813;27,4500;MIMIT Bologna, ott 2026;osservato;31,223;38,972;41,175;CP011221
-Carne suina con osso;Ragù;Primo;0,25;kg;€/kg;7,2130;8,9699;9,1200;MIMIT Bologna, ott 2026;osservato;1,803;2,242;2,280;CP011222
-Passata di pomodoro;Ragù;Primo;0,5;kg;€/kg;1,4308;1,8519;1,8593;MIMIT Bologna, dic 2025;stimato;0,715;0,926;0,930;CP01179
-Patate;Contorno;Contorno e frutta;1,5;kg;€/kg;1,2306;1,6937;1,8700;MIMIT Bologna, ott 2026;osservato;1,846;2,541;2,805;CP01175
-Mele Golden;Frutta;Contorno e frutta;1;kg;€/kg;2,2516;2,6319;2,6400;MIMIT Bologna, ott 2026;osservato;2,252;2,632;2,640;CP01163
-Pane fresco;Tavola;Contorno e frutta;0,5;kg;€/kg;4,1794;5,3073;5,3600;MIMIT Bologna, ott 2026;osservato;2,090;2,654;2,680;CP01113
-Panettone industriale;Dolce;Dolce;1;kg;€/kg;6,9241;8,7927;8,8800;Supermercati, 2026 (Affaritaliani);osservato;6,924;8,793;8,880;CP01113
+Prosciutto crudo;Antipasto;Antipasti;0,2;kg;€/kg;33,0268;38,8913;39,2000;MIMIT Bologna, ott 2026;osservato;6,605;7,778;7,840;CP01123
+Prosciutto cotto;Antipasto;Antipasti;0,2;kg;€/kg;21,4770;27,9694;29,1200;MIMIT Bologna, ott 2026;osservato;4,295;5,594;5,824;CP01125
+Stracchino o crescenza;Antipasto;Antipasti;0,3;kg;€/kg;9,1997;11,8165;11,6770;MIMIT Bologna, dic 2025;stimato;2,760;3,545;3,503;CP01145
+Parmigiano Reggiano;Antipasto;Antipasti;0,2;kg;€/kg;21,9573;28,2031;27,8700;MIMIT Bologna, ott 2026;osservato;4,391;5,641;5,574;CP01145
+Cappone;Brodo;Primi;1;kg;€/kg;7,3967;9,6072;9,9000;Volantino Conad, dic 2026;stimato;7,397;9,607;9,900;CP011224
+Pasta di semola;Ragù;Primi;0,5;kg;€/kg;1,5080;1,8396;1,8211;MIMIT Bologna, dic 2025;stimato;0,754;0,920;0,911;CP01115
+Carne bovina, primo taglio;Ragù;Primi;0,5;kg;€/kg;20,8154;25,9813;27,4500;MIMIT Bologna, ott 2026;osservato;10,408;12,991;13,725;CP011221
+Carne suina con osso;Ragù;Primi;0,25;kg;€/kg;7,2130;8,9699;9,1200;MIMIT Bologna, ott 2026;osservato;1,803;2,242;2,280;CP011222
+Passata di pomodoro;Ragù;Primi;0,5;kg;€/kg;1,4308;1,8519;1,8593;MIMIT Bologna, dic 2025;stimato;0,715;0,926;0,930;CP01179
+Parmigiano Reggiano;Pasta;Primi;0,1;kg;€/kg;21,9573;28,2031;27,8700;MIMIT Bologna, ott 2026;osservato;2,196;2,820;2,787;CP01145
+Carne bovina, primo taglio;Arrosto;Secondi e contorni;1;kg;€/kg;20,8154;25,9813;27,4500;MIMIT Bologna, ott 2026;osservato;20,815;25,981;27,450;CP011221
+Patate;Contorno;Secondi e contorni;1,5;kg;€/kg;1,2306;1,6937;1,8700;MIMIT Bologna, ott 2026;osservato;1,846;2,541;2,805;CP01175
+Pane fresco;Tavola;Secondi e contorni;0,5;kg;€/kg;4,1794;5,3073;5,3600;MIMIT Bologna, ott 2026;osservato;2,090;2,654;2,680;CP01113
+Panettone industriale;Dolce;Dolce e frutta;1;kg;€/kg;6,9241;8,7927;8,8800;Supermercati, 2026 (Affaritaliani);osservato;6,924;8,793;8,880;CP01113
+Mele Golden;Frutta;Dolce e frutta;1;kg;€/kg;2,2516;2,6319;2,6400;MIMIT Bologna, ott 2026;osservato;2,252;2,632;2,640;CP01163
 Spumante;Brindisi;Bevande;1;bottiglia;€/bottiglia;6,1306;6,4294;6,2475;MIMIT Bologna, dic 2025;stimato;6,131;6,429;6,248;CP02121
 Vino da tavola;Tavola;Bevande;2;bottiglie;€/bottiglia;2,4113;2,5287;2,4572;MIMIT Bologna, dic 2025;stimato;4,823;5,057;4,914;CP02121
 Acqua minerale;Tavola;Bevande;1;confezione;€/confezione;1,8486;2,3306;2,4079;MIMIT Bologna, dic 2025;stimato;1,849;2,331;2,408;CP01250
-Gas per cucinare;Fornelli e forno;Energia;9,5;kWh;€/kWh;0,0932;0,1061;0,1475;Eurostat, I sem 2026;stimato;0,886;1,008;1,401;CP04521
+Gas per cucinare;Fornelli e forno;In cucina;9,5;kWh;€/kWh;0,0932;0,1061;0,1475;Eurostat, I sem 2026;stimato;0,886;1,008;1,401;CP04521
