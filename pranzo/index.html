@@ -188,6 +188,25 @@
     });
 
     // ================= Variazioni per prodotto =================
+    var ICON = {
+      "Prosciutto crudo": '<path d="M7 24c0-8 7-13 17-13 9 0 15 5 15 12 0 8-8 13-18 13-8 0-14-5-14-12z" style="fill:var(--red-4)"/><path d="M13 20c5-4 12-4 18 0" fill="none"/><path d="M35 32l7 6" fill="none"/><circle cx="43" cy="39" r="2.6" style="fill:var(--grey-5)"/>',
+      "Prosciutto cotto": '<rect x="8" y="12" width="32" height="24" rx="9" style="fill:var(--red-5)"/><path d="M16 22h16M16 28h10" fill="none"/>',
+      "Stracchino o crescenza": '<rect x="7" y="17" width="34" height="18" rx="5" style="fill:var(--blue-5)"/><path d="M7 25h34" fill="none"/><circle cx="16" cy="30" r="1.6" style="fill:var(--blue-3)"/><circle cx="28" cy="21" r="1.6" style="fill:var(--blue-3)"/>',
+      "Parmigiano Reggiano": '<path d="M6 34L40 18v16z" style="fill:var(--grey-5)"/><path d="M6 34l34-5" fill="none"/><circle cx="26" cy="29" r="2" style="fill:var(--grey-3)"/><circle cx="34" cy="25" r="1.5" style="fill:var(--grey-3)"/>',
+      "Cappone": '<ellipse cx="22" cy="29" rx="15" ry="10" style="fill:var(--red-5)"/><circle cx="35" cy="17" r="5.5" style="fill:var(--red-5)"/><path d="M40 16l5 2-5 2z" style="fill:var(--blue-3)"/><path d="M34 12l1-5 3 5z" style="fill:var(--red-3)"/><path d="M19 39v5M27 39v5" fill="none"/>',
+      "Pasta di semola": '<path d="M7 24h34c0 10-7 17-17 17S7 34 7 24z" style="fill:var(--blue-5)"/><path d="M12 24c2-8 8-11 12-11s10 3 12 11z" style="fill:var(--red-5)"/><path d="M16 20c3-4 13-4 16 0" fill="none"/>',
+      "Carne bovina, primo taglio": '<path d="M9 24c0-9 8-14 18-13 9 1 13 8 12 15-1 8-10 12-19 10C13 34 9 30 9 24z" style="fill:var(--red-4)"/><circle cx="27" cy="24" r="5" style="fill:var(--grey-5)"/>',
+      "Carne suina con osso": '<path d="M10 20c0-7 7-10 15-9 9 1 14 7 12 14-2 8-12 12-20 8-5-3-7-8-7-13z" style="fill:var(--red-5)"/><path d="M33 32l8 8" fill="none"/><circle cx="42" cy="41" r="2.6" style="fill:var(--grey-5)"/>',
+      "Passata di pomodoro": '<rect x="13" y="10" width="22" height="30" rx="6" style="fill:var(--red-5)"/><rect x="15" y="6" width="18" height="6" rx="2" style="fill:var(--grey-4)"/><rect x="13" y="20" width="22" height="12" style="fill:var(--red-3)"/>',
+      "Patate": '<ellipse cx="18" cy="29" rx="11" ry="8" transform="rotate(-20 18 29)" style="fill:var(--grey-5)"/><ellipse cx="31" cy="22" rx="10" ry="7" transform="rotate(25 31 22)" style="fill:var(--grey-4)"/><circle cx="15" cy="28" r="1" style="fill:var(--ink)"/><circle cx="33" cy="22" r="1" style="fill:var(--ink)"/>',
+      "Mele Golden": '<path d="M24 14c-8-5-16 1-15 11 1 9 8 17 15 14 7 3 14-5 15-14 1-10-7-16-15-11z" style="fill:var(--red-3)"/><path d="M24 14c0-4 1-7 4-9" fill="none"/><path d="M26 9c4-3 8-2 9 0-3 3-7 3-9 0z" style="fill:var(--grey-3)"/>',
+      "Pane fresco": '<path d="M6 28c0-9 8-15 18-15s18 6 18 15c0 5-4 7-8 7H14c-4 0-8-2-8-7z" style="fill:var(--grey-5)"/><path d="M16 20l4 7M24 18l4 8M32 20l3 6" fill="none"/>',
+      "Panettone industriale": '<path d="M10 22c0-9 6-14 14-14s14 5 14 14z" style="fill:var(--red-5)"/><rect x="8" y="22" width="32" height="18" rx="2" style="fill:var(--blue-3)"/><path d="M14 26v10M20 26v10M26 26v10M32 26v10" style="stroke:var(--blue-5)" fill="none"/>',
+      "Spumante": '<rect x="19" y="6" width="10" height="6" rx="2" style="fill:var(--grey-3)"/><path d="M20 12h8v6l4 6v18H16V24l4-6z" style="fill:var(--blue-2)"/><rect x="17" y="30" width="14" height="8" style="fill:var(--blue-5)"/>',
+      "Vino da tavola": '<path d="M14 8h20c0 12-3 18-10 18S14 20 14 8z" style="fill:var(--red-3)"/><path d="M24 26v14M16 40h16" fill="none"/>',
+      "Acqua minerale": '<rect x="20" y="5" width="8" height="5" rx="1.5" style="fill:var(--grey-3)"/><path d="M19 10h10l4 7v23c0 2-2 3-4 3H19c-2 0-4-1-4-3V17z" style="fill:var(--blue-5)"/><path d="M15 27c4-3 8 3 12 0s5-1 6 0" fill="none" style="stroke:var(--blue-3)"/>',
+      "Gas per cucinare": '<rect x="7" y="24" width="34" height="16" rx="3" style="fill:var(--grey-5)"/><path d="M24 6c5 5 7 8 4 11-1 2-3 2-4 0-3 1-5-2-3-5 1-2 3-3 3-6z" style="fill:var(--red-3)"/><path d="M14 32h20" fill="none"/>'
+    };
     var ORDER = ["Antipasti", "Primi", "Secondi", "Dolce", "Sulla tavola", "In cucina"];
     function hbars(id, base) {
       var host = document.getElementById(id);
@@ -203,7 +222,7 @@
       var top = B.slice().sort(function (a, b) { return b.v - a.v; })[0], yearLab = base === "p21" ? "2021" : "2025";
       R.responsive(host, function (W, phase) {
         var narrow = R.isNarrow(W);
-        var labW = narrow ? 96 : 120, row = 24, bh = 14, m = { top: 4, right: 56, bottom: 4, left: labW };
+        var labW = narrow ? 130 : 148, row = 26, bh = 14, m = { top: 4, right: 56, bottom: 4, left: labW };
         var H = m.top + m.bottom + row * D.length, w = W - m.left - m.right;
         var lo = Math.min(0, d3.min(B, function (q) { return q.v; })), hi = d3.max(B, function (q) { return q.v; });
         var x = d3.scaleLinear().domain([lo, hi]).range([0, w]), z = x(0);
@@ -214,9 +233,13 @@
         var g = svg.append("g").attr("transform", "translate(" + m.left + "," + m.top + ")");
         var yy = function (q) { return D.indexOf(q) * row + (row - bh) / 2; };
         g.append("g").selectAll("text").data(D).join("text").attr("class", function (q) { return q.hdr ? "series-label" : "tick-label"; })
-          .attr("x", function (q) { return q.hdr ? -labW : -labW; }).attr("y", function (q) { return D.indexOf(q) * row + row / 2 + (q.hdr ? 3 : 0); }).attr("dy", "0.35em")
+          .attr("x", function (q) { return q.hdr ? -labW : -labW + 26; }).attr("y", function (q) { return D.indexOf(q) * row + row / 2 + (q.hdr ? 3 : 0); }).attr("dy", "0.35em")
           .style("fill", function (q) { return q.hdr || q === top ? "var(--ink)" : null; }).style("font-weight", function (q) { return q.hdr || q === top ? 600 : null; })
           .text(function (q) { return q.hdr ? q.hdr : q.d.s + (q.d.use !== q.d.s && q.d.g !== "Sulla tavola" && q.d.g !== "In cucina" && q.d.g !== "Dolce" ? "" : ""); });
+        g.append("g").selectAll("svg").data(B).join("svg").attr("x", -labW).attr("y", function (q) { return D.indexOf(q) * row + (row - 20) / 2; })
+          .attr("width", 20).attr("height", 20).attr("viewBox", "0 0 48 48").attr("aria-hidden", "true")
+          .style("stroke", "var(--ink)").style("stroke-width", "2.4").style("stroke-linejoin", "round").style("stroke-linecap", "round")
+          .html(function (q) { return ICON[q.d.n] || ""; });
         g.append("g").selectAll("line").data(D.filter(function (q) { return q.hdr; })).join("line").attr("class", "grid")
           .attr("x1", -labW).attr("x2", w + m.right).attr("y1", function (q) { return D.indexOf(q) * row + 3.5; }).attr("y2", function (q) { return D.indexOf(q) * row + 3.5; })
           .style("stroke", "var(--rule)");
