@@ -22,6 +22,8 @@
   .r-tab .src { color: var(--ink-2); font-size: 12px; }
   .r-tab tr.grp td { border-bottom: 0; padding-top: 14px; padding-bottom: 2px; text-align: left; font-size: 12px; font-weight: 600; color: var(--ink-2); }
   @media (max-width: 559px) { .r-tab .src { display: none; } }
+  .stima { margin: 0 0 18px; padding: 8px 12px; border-left: 3px solid var(--red); background: var(--tip-bg); font-size: 13px; line-height: 1.45; color: var(--ink); }
+  .stima b { font-weight: 700; }
   .r-note { font-size: 12px; color: var(--ink-2); line-height: 1.45; margin: 10px 0 0; }
 </style>
 </head>
@@ -31,6 +33,7 @@
     <h1 class="r-title" id="title">Il pranzo di Natale costa di più</h1>
     <p class="r-sub" id="sub">Costo stimato di un menu di Natale per 6 persone, prezzi medi italiani, ottobre di ogni anno</p>
   </header>
+  <p class="stima"><b>Prezzi stimati.</b> Partono dall'ultima rilevazione disponibile (MIMIT, media delle province, ottobre 2026 o dicembre 2025) e sono riportati agli altri anni con gli indici ISTAT della categoria di prodotto. Non sono prezzi rilevati anno per anno.</p>
 
   <div class="r-big" id="big" aria-hidden="true">
     <span class="r-big__num" id="big-num">&nbsp;</span>
@@ -44,22 +47,22 @@
 
   <figure class="r-chart" id="por">
     <p class="r-chart__head">Portata per portata</p>
-    <p class="r-chart__sub">Costo stimato nel 2026 per 6 persone e variazione sul 2021</p>
-  </figure>
-
-  <figure class="r-chart" id="v21">
-    <p class="r-chart__head">Prodotto per prodotto, portata per portata</p>
-    <p class="r-chart__sub">Variazione del prezzo dal 2021, ottobre 2026 su ottobre 2021</p>
+    <p class="r-chart__sub">Costo stimato nel 2026 per 6 persone e variazione sul 2025</p>
   </figure>
 
   <figure class="r-chart" id="v25">
-    <p class="r-chart__head">Gli stessi prodotti nell'ultimo anno</p>
-    <p class="r-chart__sub">Variazione del prezzo, ottobre 2026 su ottobre 2025</p>
+    <p class="r-chart__head">Prodotto per prodotto, portata per portata</p>
+    <p class="r-chart__sub">Variazione stimata del prezzo nell'ultimo anno, ottobre 2026 su ottobre 2025</p>
+  </figure>
+
+  <figure class="r-chart" id="v21">
+    <p class="r-chart__head">E rispetto a cinque anni fa</p>
+    <p class="r-chart__sub">Variazione stimata del prezzo in cinque anni, ottobre 2026 su ottobre 2021</p>
   </figure>
 
   <figure class="r-chart" id="prezzi">
     <p class="r-chart__head">I prezzi dei singoli prodotti</p>
-    <p class="r-chart__sub">Prezzo unitario stimato a ottobre di ogni anno. In grassetto il prezzo osservato a ottobre 2026, gli altri sono stime</p>
+    <p class="r-chart__sub">Prezzi unitari stimati a ottobre di ogni anno. In grassetto il prezzo MIMIT di ottobre 2026, tutti gli altri sono stime</p>
   </figure>
   <p class="r-note" id="nota"></p>
 
@@ -88,7 +91,7 @@
     var T = { 2021: d3.sum(P, function (d) { return d.c21; }), 2025: d3.sum(P, function (d) { return d.c25; }), 2026: d3.sum(P, function (d) { return d.c26; }) };
     var g25 = T[2026] / T[2025] - 1, g21 = T[2026] / T[2021] - 1;
 
-    d3.select("#title").text("Il pranzo di Natale costa il " + f0(g21 * 100) + "% in più rispetto al 2021");
+    d3.select("#title").text("Il pranzo di Natale costa il " + f1(Math.abs(g25 * 100)) + "% " + (g25 >= 0 ? "in più" : "in meno") + " dello scorso anno");
     d3.select("#big-label").text("per 6 persone nel 2026: " + sgn(g25 * 100) + " sul 2025 e " + sgn(g21 * 100) + " sul 2021");
     var bigNum = d3.select("#big-num"), fe = function (v) { return f2(v) + " €"; };
     if (R.reduced) bigNum.text(fe(T[2026]));
@@ -176,7 +179,7 @@
       vals.each(function (c) { R.countUp(d3.select(this), c.c26, function (v) { return f2(v) + " €"; }, phase); });
       var dl = g.append("g").selectAll("text").data(courses).join("text").attr("class", "val-label val-label--muted mark").attr("dy", "0.35em").attr("text-anchor", "start")
         .attr("x", function (c) { return x(c.c26) + (narrow ? 62 : 68); }).attr("y", function (c, i) { return yy(i) + bh / 2; })
-        .text(function (c) { return sgn((c.c26 / c.c21 - 1) * 100); });
+        .text(function (c) { return sgn((c.c26 / c.c25 - 1) * 100); });
       clearC = function () { bars.classed("is-dimmed", false); vals.classed("is-dimmed", false); dl.classed("is-dimmed", false); };
       g.append("g").selectAll("rect").data(courses).join("rect").attr("class", "hit").attr("x", -labW).attr("width", W).attr("y", function (c, i) { return i * row; }).attr("height", row)
         .on("pointerenter pointerdown", function (ev, c) {

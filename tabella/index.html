@@ -29,6 +29,8 @@
   .v.up { color: var(--blue); }
   .v.top { color: var(--red); }
   .v.dn { color: var(--ink-2); }
+  .stima { margin: 0 0 18px; padding: 8px 12px; border-left: 3px solid var(--red); background: var(--tip-bg); font-size: 13px; line-height: 1.45; color: var(--ink); }
+  .stima b { font-weight: 700; }
   .r-note { font-size: 12px; color: var(--ink-2); line-height: 1.45; margin: 10px 0 0; }
   @media (max-width: 479px) { .t { font-size: 13px; } .p svg { width: 26px; height: 26px; } .p { gap: 8px; } .t td, .t th { padding-left: 6px; } .p small { display: none; } }
 </style>
@@ -39,6 +41,7 @@
     <h1 class="r-title" id="title">I prezzi del pranzo di Natale 2026</h1>
     <p class="r-sub" id="sub">Prezzi medi italiani a ottobre 2026 e variazione rispetto a ottobre 2025 e a ottobre 2021</p>
   </header>
+  <p class="stima"><b>Prezzi stimati.</b> Partono dall'ultima rilevazione disponibile (MIMIT, media delle province, ottobre 2026 o dicembre 2025) e sono riportati agli altri anni con gli indici ISTAT della categoria di prodotto. Non sono prezzi rilevati anno per anno.</p>
 
   <figure class="r-chart" id="tab"></figure>
   <p class="r-note" id="nota"></p>
@@ -74,7 +77,7 @@
     d3.select("#title").text("Pranzo di Natale 2026: " + top.s.toLowerCase() + " sale di più (" + sgn(top.v25) + " sul 2025), " + up + " prodotti su " + U.length + " costano di più");
 
     var order = ["Antipasti", "Primi", "Secondi", "Dolce"];
-    var html = '<table class="t"><thead><tr><th>Prodotto</th><th>Natale 2026</th><th>Sul 2025</th><th>Sul 2021</th></tr></thead><tbody>';
+    var html = '<table class="t"><thead><tr><th>Prodotto</th><th>Natale 2026<br>(stima)</th><th>Sul 2025<br>(stima)</th><th>Sul 2021<br>(stima)</th></tr></thead><tbody>';
     order.forEach(function (gr) {
       var list = U.filter(function (d) { return d.g === gr; });
       if (!list.length) return;
@@ -84,7 +87,7 @@
         var cls = function (v, t) { return "v " + (t ? "top" : v < -0.05 ? "dn" : "up"); };
         html += '<tr><td><div class="p"><svg viewBox="0 0 48 48" aria-hidden="true" style="stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round">' + (window.RADAR_ICONS[d.n] || "") + '</svg>' +
           '<span><b>' + d.s + '</b><small>' + d.use.toLowerCase() + '</small></span></div></td>' +
-          '<td class="pr' + (d.obs ? '' : ' est') + '"><b>' + fmt(d.p26, dec) + ' €</b><small>' + (UNIT[d.up] || d.up) + '</small></td>' +
+          '<td class="pr' + (d.obs ? '' : ' est') + '"><b>' + fmt(d.p26, dec) + ' €</b><small>' + (UNIT[d.up] || d.up) + (d.obs ? ' · MIMIT' : ' · stimato') + '</small></td>' +
           '<td class="' + cls(d.v25, d === top) + '">' + sgn(d.v25) + '</td>' +
           '<td class="' + cls(d.v21, d === top21) + '">' + sgn(d.v21) + '</td></tr>';
       });
@@ -92,7 +95,7 @@
     html += '</tbody></table>';
     var host = document.getElementById("tab"); host.innerHTML = html;
 
-    d3.select("#nota").text("In grigio i prezzi stimati: per quei prodotti MIMIT non ha ottobre 2026 e il prezzo parte da dicembre 2025, portato a ottobre 2026 con l'indice ISTAT della categoria. " +
+    d3.select("#nota").text("Sono tutte stime. In nero il prezzo MIMIT di ottobre 2026 (media delle province), in grigio i prodotti per cui MIMIT non ha ottobre 2026: il prezzo parte da dicembre 2025 ed è portato a ottobre 2026 con l'indice ISTAT della categoria. " +
       "Le variazioni sono quelle degli indici dei prezzi ISTAT di categoria (base 2025=100 ricalcolata sul 2021), non del singolo prodotto. In rosso l'aumento maggiore. " +
       "Il prezzo del panettone è la media dei supermercati rilevata da Maiora.");
     R.responsive(host, function () {});
