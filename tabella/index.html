@@ -19,7 +19,8 @@
   .t td:first-child { text-align: left; padding-left: 0; white-space: normal; }
   .t tr.grp td { border-bottom: 1.5px solid var(--ink); padding: 16px 0 4px; font-family: var(--serif); font-style: italic; font-weight: 700; font-size: 17px; text-align: left; white-space: normal; }
   .p { display: flex; align-items: center; gap: 10px; }
-  .p svg { width: 30px; height: 30px; flex: none; }
+  .p .ic { width: 38px; flex: none; display: flex; align-items: center; justify-content: flex-start; gap: 0; }
+  .p .ic svg { width: 30px; height: 30px; flex: none; }
   .p b { font-weight: 600; display: block; line-height: 1.2; }
   .p small { display: block; color: var(--ink-2); font-size: 12px; line-height: 1.2; }
   .pr b { font-weight: 700; }
@@ -65,10 +66,18 @@
   R.loadCSV("../data/menu-natale.csv").then(function (rows) {
     var P = rows.map(function (r) {
       return { n: r["Prodotto"], s: SHORT[r["Prodotto"]] || r["Prodotto"], use: r["Usato per"], g: r["Gruppo"], up: r["Unità del prezzo"],
-        p21: R.num(r["Prezzo ott 2021"]), p25: R.num(r["Prezzo ott 2025"]), p26: R.num(r["Prezzo ott 2026"]), obs: r["Dato 2026"] === "osservato" };
+        p21: R.num(r["Prezzo ott 2021"]), p25: R.num(r["Prezzo ott 2025"]), p26: R.num(r["Prezzo ott 2026"]), obs: r["Dato 2026"] === "osservato",
+        q: R.num(r["Quantità"]), c21: R.num(r["Costo ott 2021 (€)"]), c25: R.num(r["Costo ott 2025 (€)"]), c26: R.num(r["Costo ott 2026 (€)"]) };
     });
     // un prodotto una sola volta (la stessa carne bovina serve a più piatti)
     var U = P.filter(function (d, i) { return P.findIndex(function (x) { return x.n === d.n && x.g === d.g; }) === i; });
+    // soffritto: carote e cipolle in un'unica riga
+    var sof = U.filter(function (d) { return d.n === "Carote" || d.n === "Cipolle"; });
+    if (sof.length === 2) {
+      var qs = sof[0].q + sof[1].q, m = { n: "Soffritto per il ragù", s: "Soffritto per il ragù", use: "carote e cipolle", g: sof[0].g, up: sof[0].up, obs: true, combo: ["Carote", "Cipolle"],
+        p26: (sof[0].c26 + sof[1].c26) / qs, p25: (sof[0].c25 + sof[1].c25) / qs, p21: (sof[0].c21 + sof[1].c21) / qs };
+      U[U.indexOf(sof[0])] = m; U.splice(U.indexOf(sof[1]), 1);
+    }
     U.forEach(function (d) { d.v25 = (d.p26 / d.p25 - 1) * 100; d.v21 = (d.p26 / d.p21 - 1) * 100; });
     var top = U.slice().sort(function (a, b) { return b.v25 - a.v25; })[0];
     var top21 = U.slice().sort(function (a, b) { return b.v21 - a.v21; })[0];
@@ -86,7 +95,9 @@
       list.forEach(function (d) {
         var dec = d.p26 < 1 ? 3 : 2;
         var cls = function (v, t) { return "v " + (t ? "top" : v < -0.05 ? "dn" : "up"); };
-        html += '<tr><td><div class="p"><svg viewBox="0 0 48 48" aria-hidden="true" style="stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round">' + (window.RADAR_ICONS[d.n] || "") + '</svg>' +
+        var icon = d.combo ? d.combo.map(function (k) { return '<svg viewBox="0 0 48 48" aria-hidden="true" style="width:19px;height:19px;stroke:var(--ink);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round">' + (window.RADAR_ICONS[k] || "") + '</svg>'; }).join("")
+          : '<svg viewBox="0 0 48 48" aria-hidden="true" style="stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round">' + (window.RADAR_ICONS[d.n] || "") + '</svg>';
+        html += '<tr><td><div class="p"><span class="ic' + (d.combo ? ' two' : '') + '">' + icon + '</span>' +
           '<span><b>' + d.s + '</b><small>' + d.use.toLowerCase() + '</small></span></div></td>' +
           '<td class="pr' + (d.obs ? '' : ' est') + '"><b>' + fmt(d.p26, dec) + ' €</b><small>' + (UNIT[d.up] || d.up) + (d.obs ? ' · MIMIT' : ' · stimato') + '</small></td>' +
           '<td class="' + cls(d.v25, d === top) + '">' + sgn(d.v25) + '</td>' +
