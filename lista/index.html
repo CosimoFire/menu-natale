@@ -77,7 +77,7 @@
   <div class="stats" id="stats"></div>
 
   <footer class="r-foot">
-    <span>Fonte: Osservaprezzi MIMIT (Bologna), indici IPCA ISTAT via Eurostat, Eurostat (gas), volantino Conad (cappone), Maiora Solutions via Il Giorno, Dissapore e Linkiesta (panettone artigianale, Milano)</span>
+    <span>Fonte: Osservaprezzi MIMIT (media delle province rilevate), indici IPCA ISTAT via Eurostat, Eurostat (gas), volantino Conad (cappone), Maiora Solutions via Il Giorno, Dissapore e Linkiesta (panettone artigianale, Milano)</span>
     <span>Elaborazione Radar – QN</span>
   </footer>
 </main>
@@ -87,7 +87,7 @@
   var R = Radar, fmt = R.fmt, f2 = function (v) { return fmt(v, 2); }, f1 = function (v) { return fmt(v, 1); };
   var sgn = function (v) { return (v > 0 ? "+" : v < 0 ? "−" : "") + f1(Math.abs(v)) + "%"; };
   var SHORT = { "Carne bovina, primo taglio": "Carne bovina", "Carne suina con osso": "Carne suina", "Stracchino o crescenza": "Stracchino",
-    "Panettone artigianale": "Panettone", "Gas per cucinare": "Gas per cucinare", "Pasta di semola": "Pasta", "Passata di pomodoro": "Passata",
+    "Panettone artigianale": "Panettone artigianale", "Panettone industriale": "Panettone industriale", "Gas per cucinare": "Gas per cucinare", "Pasta di semola": "Pasta", "Passata di pomodoro": "Passata",
     "Mele Golden": "Mele", "Pane fresco": "Pane", "Parmigiano Reggiano": "Parmigiano", "Cappone": "Cappone", "Acqua minerale": "Acqua", "Vino da tavola": "Vino" };
   var ICON = window.RADAR_ICONS;
 
@@ -147,7 +147,7 @@
     });
     d3.select("#quote").text("Il confronto è con ottobre 2025. Ogni prodotto rientra in una categoria dell'indice dei prezzi ISTAT: la variazione è quella della categoria, non del singolo prodotto in un singolo negozio. Le cifre sono stime.");
     d3.select("#stats").html(
-      '<div><b>' + f2(T.c26) + ' €</b><span>il costo stimato del menu per 6 persone a Bologna, a ottobre 2026</span></div>' +
+      '<div><b>' + f2(T.c26) + ' €</b><span>il costo stimato del menu per 6 persone, con i prezzi medi italiani, a ottobre 2026</span></div>' +
       '<div><b>' + sgn((T.c26 / T.c25 - 1) * 100) + '</b><span>rispetto a ottobre 2025, per lo stesso menu</span></div>' +
       '<div><b>' + sgn((T.c26 / T.c21 - 1) * 100) + '</b><span>rispetto a ottobre 2021, per lo stesso menu</span></div>');
     draw();

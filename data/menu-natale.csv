@@ -1,20 +1,21 @@
 Prodotto;Usato per;Gruppo;Quantità;Unità;Unità del prezzo;Prezzo ott 2021;Prezzo ott 2025;Prezzo ott 2026;Ultima rilevazione usata;Dato 2026;Costo ott 2021 (€);Costo ott 2025 (€);Costo ott 2026 (€);Indice ISTAT/IPCA
-Prosciutto crudo;Salumi e formaggi;Antipasti;0,2;kg;€/kg;33,0268;38,8913;39,2000;MIMIT Bologna, ott 2026;osservato;6,605;7,778;7,840;CP01123
-Prosciutto cotto;Salumi e formaggi;Antipasti;0,2;kg;€/kg;21,4770;27,9694;29,1200;MIMIT Bologna, ott 2026;osservato;4,295;5,594;5,824;CP01125
-Stracchino o crescenza;Salumi e formaggi;Antipasti;0,3;kg;€/kg;9,1997;11,8165;11,6770;MIMIT Bologna, dic 2025;stimato;2,760;3,545;3,503;CP01145
-Parmigiano Reggiano;Salumi e formaggi;Antipasti;0,1;kg;€/kg;21,9573;28,2031;27,8700;MIMIT Bologna, ott 2026;osservato;2,196;2,820;2,787;CP01145
+Prosciutto crudo;Salumi e formaggi;Antipasti;0,2;kg;€/kg;29,5021;34,7408;35,0165;MIMIT, media di 62 province, ott 2026;osservato;5,900;6,948;7,003;CP01123
+Prosciutto cotto;Salumi e formaggi;Antipasti;0,2;kg;€/kg;18,1071;23,5808;24,5508;MIMIT, media di 59 province, ott 2026;osservato;3,621;4,716;4,910;CP01125
+Stracchino o crescenza;Salumi e formaggi;Antipasti;0,3;kg;€/kg;10,0992;12,9719;12,8187;MIMIT, media di 48 province, dic 2025;stimato;3,030;3,892;3,846;CP01145
+Parmigiano Reggiano;Salumi e formaggi;Antipasti;0,1;kg;€/kg;20,3466;26,1342;25,8255;MIMIT, media di 58 province, ott 2026;osservato;2,035;2,613;2,583;CP01145
 Cappone;Brodo di cappone;Primi;1;kg;€/kg;7,3967;9,6072;9,9000;Volantino Conad, dic 2026;stimato;7,397;9,607;9,900;CP011224
-Pasta di semola;Pasta al ragù;Primi;0,5;kg;€/kg;1,5080;1,8396;1,8211;MIMIT Bologna, dic 2025;stimato;0,754;0,920;0,911;CP01115
-Carne bovina, primo taglio;Pasta al ragù;Primi;0,5;kg;€/kg;20,8154;25,9813;27,4500;MIMIT Bologna, ott 2026;osservato;10,408;12,991;13,725;CP011221
-Carne suina con osso;Pasta al ragù;Primi;0,25;kg;€/kg;7,2130;8,9699;9,1200;MIMIT Bologna, ott 2026;osservato;1,803;2,242;2,280;CP011222
-Passata di pomodoro;Pasta al ragù;Primi;0,5;kg;€/kg;1,4308;1,8519;1,8593;MIMIT Bologna, dic 2025;stimato;0,715;0,926;0,930;CP01179
-Parmigiano Reggiano;Pasta al ragù;Primi;0,06;kg;€/kg;21,9573;28,2031;27,8700;MIMIT Bologna, ott 2026;osservato;1,317;1,692;1,672;CP01145
-Carne bovina, primo taglio;Arrosto di manzo;Secondi;1;kg;€/kg;20,8154;25,9813;27,4500;MIMIT Bologna, ott 2026;osservato;20,815;25,981;27,450;CP011221
-Patate;Patate al forno;Secondi;1,5;kg;€/kg;1,2306;1,6937;1,8700;MIMIT Bologna, ott 2026;osservato;1,846;2,541;2,805;CP01175
-Panettone artigianale;Panettone;Dolce;1;kg;€/kg;36,8600;44,7400;46,6200;Maiora Solutions, media 13 pasticcerie di Milano, 2021-2026 (serie pubblicata);osservato;36,860;44,740;46,620;CP01113
-Mele Golden;Frutta;Dolce;1;kg;€/kg;2,2516;2,6319;2,6400;MIMIT Bologna, ott 2026;osservato;2,252;2,632;2,640;CP01163
-Pane fresco;Pane;Sulla tavola;0,5;kg;€/kg;4,1794;5,3073;5,3600;MIMIT Bologna, ott 2026;osservato;2,090;2,654;2,680;CP01113
-Spumante;Spumante;Sulla tavola;1;bottiglia;€/bottiglia;6,1306;6,4294;6,2475;MIMIT Bologna, dic 2025;stimato;6,131;6,429;6,248;CP02121
-Vino da tavola;Vino;Sulla tavola;2;bottiglie;€/bottiglia;2,4113;2,5287;2,4572;MIMIT Bologna, dic 2025;stimato;4,823;5,057;4,914;CP02121
-Acqua minerale;Acqua;Sulla tavola;1;confezione;€/confezione;1,8486;2,3306;2,4079;MIMIT Bologna, dic 2025;stimato;1,849;2,331;2,408;CP01250
-Gas per cucinare;Fornelli e forno;In cucina;9,5;kWh;€/kWh;0,0932;0,1061;0,1475;Eurostat, I sem 2026;stimato;0,886;1,008;1,401;CP04521
+Pasta di semola;Pasta al ragù;Primi;0,5;kg;€/kg;1,3551;1,6530;1,6364;MIMIT, media di 64 province, dic 2025;stimato;0,678;0,827;0,818;CP01115
+Carne bovina, primo taglio;Pasta al ragù;Primi;0,5;kg;€/kg;18,3003;22,8420;24,1333;MIMIT, media di 58 province, ott 2026;osservato;9,150;11,421;12,067;CP011221
+Carne suina con osso;Pasta al ragù;Primi;0,25;kg;€/kg;7,2136;8,9706;9,1207;MIMIT, media di 59 province, ott 2026;osservato;1,803;2,243;2,280;CP011222
+Passata di pomodoro;Pasta al ragù;Primi;0,5;kg;€/kg;1,4167;1,8335;1,8409;MIMIT, media di 64 province, dic 2025;stimato;0,708;0,917;0,920;CP01179
+Parmigiano Reggiano;Pasta al ragù;Primi;0,06;kg;€/kg;20,3466;26,1342;25,8255;MIMIT, media di 58 province, ott 2026;osservato;1,221;1,568;1,550;CP01145
+Carne bovina, primo taglio;Arrosto di manzo;Secondi;1;kg;€/kg;18,3003;22,8420;24,1333;MIMIT, media di 58 province, ott 2026;osservato;18,300;22,842;24,133;CP011221
+Patate;Patate al forno;Secondi;1,5;kg;€/kg;1,0590;1,4575;1,6092;MIMIT, media di 40 province, ott 2026;osservato;1,589;2,186;2,414;CP01175
+Panettone industriale;Panettone;Dolce;0,5;kg;€/kg;5,5300;8,5800;8,8800;Supermercati: Il Giorno (2021, 2025), 2026 Maiora via Affaritaliani;osservato;2,765;4,290;4,440;CP01113
+Panettone artigianale;Panettone;Dolce;0,5;kg;€/kg;36,8600;44,7400;46,6200;Maiora Solutions, media 13 pasticcerie di Milano, 2021-2026 (serie pubblicata);osservato;18,430;22,370;23,310;CP01113
+Mele Golden;Frutta;Dolce;1;kg;€/kg;2,0641;2,4127;2,4202;MIMIT, media di 54 province, ott 2026;osservato;2,064;2,413;2,420;CP01163
+Pane fresco;Pane;Antipasti;0,5;kg;€/kg;3,3258;4,2234;4,2653;MIMIT, media di 60 province, ott 2026;osservato;1,663;2,112;2,133;CP01113
+Spumante;Spumante;Dolce;1;bottiglia;€/bottiglia;6,0460;6,3406;6,1613;MIMIT, media di 64 province, dic 2025;stimato;6,046;6,341;6,161;CP02121
+Vino da tavola;Vino;Secondi;2;bottiglie;€/bottiglia;2,2214;2,3296;2,2637;MIMIT, media di 64 province, dic 2025;stimato;4,443;4,659;4,527;CP02121
+Acqua minerale;Acqua;Secondi;1;confezione;€/confezione;1,8598;2,3448;2,4225;MIMIT, media di 64 province, dic 2025;stimato;1,860;2,345;2,422;CP01250
+Gas per cucinare;Fornelli e forno;Secondi;9,5;kWh;€/kWh;0,0932;0,1061;0,1475;Eurostat, I sem 2026;stimato;0,886;1,008;1,401;CP04521

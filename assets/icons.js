@@ -63,6 +63,12 @@
     "Pane fresco":
       '<path d="M4 31c0-10 9-17 20-17s20 7 20 17c0 5-3 7-7 7H11c-4 0-7-2-7-7z" ' + F("grey-4") + '/>' +
       '<path d="M14 23l5 9m4-12l5 10m4-8l4 7" ' + S("grey-5", 3) + '/>',
+    "Panettone industriale":
+      '<path d="M10 24c0-9 5-16 14-16s14 7 14 16z" ' + F("grey-5") + '/>' +
+      '<path d="M9 24h30l-2 17H11z" ' + F("red-3") + '/>' +
+      '<path d="M9 30h30" ' + S("tip-bg", 2) + '/>' +
+      '<path d="M18 9l6 7 6-7z" ' + F("blue-3") + '/><circle cx="24" cy="16" r="2.4" ' + F("blue-3") + '/>' +
+      '<path d="M14 15c2-3 4-5 6-6" ' + S("tip-bg", 1.8) + '/>',
     "Panettone artigianale":
       '<path d="M10 22c0-9 5-16 14-16s14 7 14 16z" ' + F("red-5") + '/>' +
       '<circle cx="18" cy="15" r="1.6" ' + F("red-3") + '/><circle cx="27" cy="12" r="1.6" ' + F("blue-3") + '/><circle cx="31" cy="18" r="1.6" ' + F("red-3") + '/><circle cx="22" cy="19" r="1.4" ' + F("blue-3") + '/>' +

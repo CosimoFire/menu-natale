@@ -29,7 +29,7 @@
 <main class="radar">
   <header>
     <h1 class="r-title" id="title">Il pranzo di Natale costa di più</h1>
-    <p class="r-sub" id="sub">Costo stimato di un menu di Natale per 6 persone a Bologna, ottobre di ogni anno</p>
+    <p class="r-sub" id="sub">Costo stimato di un menu di Natale per 6 persone, prezzi medi italiani, ottobre di ogni anno</p>
   </header>
 
   <div class="r-big" id="big" aria-hidden="true">
@@ -64,7 +64,7 @@
   <p class="r-note" id="nota"></p>
 
   <footer class="r-foot">
-    <span>Fonte: Osservaprezzi MIMIT (Bologna), indici IPCA ISTAT via Eurostat, Eurostat (gas), volantino Conad (cappone), Maiora Solutions via Il Giorno, Dissapore e Linkiesta (panettone artigianale, Milano)</span>
+    <span>Fonte: Osservaprezzi MIMIT (media delle province rilevate), indici IPCA ISTAT via Eurostat, Eurostat (gas), volantino Conad (cappone), Maiora Solutions via Il Giorno, Dissapore e Linkiesta (panettone artigianale, Milano)</span>
     <span>Elaborazione Radar – QN</span>
   </footer>
 </main>
@@ -75,7 +75,7 @@
   var f0 = function (v) { return fmt(v, 0); }, f1 = function (v) { return fmt(v, 1); }, f2 = function (v) { return fmt(v, 2); };
   var sgn = function (v) { return (v > 0 ? "+" : v < 0 ? "−" : "") + f1(Math.abs(v)) + "%"; };
   var SHORT = { "Carne bovina, primo taglio": "Carne bovina", "Carne suina con osso": "Carne suina", "Stracchino o crescenza": "Stracchino",
-    "Panettone artigianale": "Panettone", "Gas per cucinare": "Gas per cucinare", "Pasta di semola": "Pasta", "Passata di pomodoro": "Passata",
+    "Panettone artigianale": "Panettone artigianale", "Panettone industriale": "Panettone industriale", "Gas per cucinare": "Gas per cucinare", "Pasta di semola": "Pasta", "Passata di pomodoro": "Passata",
     "Cipolle bianche": "Cipolle", "Mele Golden": "Mele", "Pane fresco": "Pane", "Parmigiano Reggiano": "Parmigiano" };
 
   R.loadCSV("../data/menu-natale.csv").then(function (rows) {
@@ -145,7 +145,7 @@
     });
 
     // ================= Portata per portata =================
-    var courses = ["Antipasti", "Primi", "Secondi", "Dolce", "Sulla tavola", "In cucina"].map(function (k) {
+    var courses = ["Antipasti", "Primi", "Secondi", "Dolce"].map(function (k) {
       var L = P.filter(function (d) { return d.g === k; });
       return { k: k, c21: d3.sum(L, function (d) { return d.c21; }), c25: d3.sum(L, function (d) { return d.c25; }), c26: d3.sum(L, function (d) { return d.c26; }), dishes: Array.from(new Set(L.map(function (d) { return d.use; }))) };
     });
@@ -190,7 +190,7 @@
 
     // ================= Variazioni per prodotto =================
     var ICON = window.RADAR_ICONS;
-    var ORDER = ["Antipasti", "Primi", "Secondi", "Dolce", "Sulla tavola", "In cucina"];
+    var ORDER = ["Antipasti", "Primi", "Secondi", "Dolce"];
     function hbars(id, base) {
       var host = document.getElementById(id);
       var tip = R.tooltip(host), clear = function () {};
@@ -218,7 +218,7 @@
         g.append("g").selectAll("text").data(D).join("text").attr("class", function (q) { return q.hdr ? "series-label" : "tick-label"; })
           .attr("x", function (q) { return q.hdr ? -labW : -labW + 26; }).attr("y", function (q) { return D.indexOf(q) * row + row / 2 + (q.hdr ? 3 : 0); }).attr("dy", "0.35em")
           .style("fill", function (q) { return q.hdr || q === top ? "var(--ink)" : null; }).style("font-weight", function (q) { return q.hdr || q === top ? 600 : null; })
-          .text(function (q) { return q.hdr ? q.hdr : q.d.s + (q.d.use !== q.d.s && q.d.g !== "Sulla tavola" && q.d.g !== "In cucina" && q.d.g !== "Dolce" ? "" : ""); });
+          .text(function (q) { return q.hdr ? q.hdr : q.d.s + (q.d.use !== q.d.s ? "" : ""); });
         g.append("g").selectAll("svg").data(B).join("svg").attr("x", -labW).attr("y", function (q) { return D.indexOf(q) * row + (row - 20) / 2; })
           .attr("width", 20).attr("height", 20).attr("viewBox", "0 0 48 48").attr("aria-hidden", "true")
           .style("stroke", "var(--ink)").style("stroke-width", "2.4").style("stroke-linejoin", "round").style("stroke-linecap", "round")
@@ -258,8 +258,8 @@
 
     // ================= Tabella dei prezzi =================
     var hostT = document.getElementById("prezzi");
-    var order = ["Antipasti", "Primi", "Secondi", "Dolce", "Sulla tavola", "In cucina"];
-    var names = { "Antipasti": "Antipasti", "Primi": "Primi", "Secondi": "Secondi", "Dolce": "Dolce", "Sulla tavola": "Sulla tavola (pane e bevande)", "In cucina": "In cucina (energia per cucinare)" };
+    var order = ["Antipasti", "Primi", "Secondi", "Dolce"];
+    var names = { "Antipasti": "Antipasti", "Primi": "Primi", "Secondi": "Secondi", "Dolce": "Dolce" };
     var html = '<table class="r-tab"><thead><tr><th>Prodotto</th><th>Ott 2021</th><th>Ott 2025</th><th>Ott 2026</th><th class="src">Base</th></tr></thead><tbody>';
     order.forEach(function (gr) {
       var list = P.filter(function (p) { return p.g === gr; });
