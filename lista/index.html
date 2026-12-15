@@ -18,6 +18,8 @@
   .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .course { margin: 0 0 18px; }
   .course h3 { font-family: var(--serif); font-style: italic; font-size: 19px; font-weight: 700; margin: 0 0 8px; padding-bottom: 4px; border-bottom: 1.5px solid var(--ink); display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .dish { margin: 0 0 10px; }
+  .dish .dn { font-size: 13px; font-weight: 600; color: var(--ink-2); margin: 0 0 6px; }
   .course .ct { font-family: var(--sans); font-style: normal; font-size: 12px; font-weight: 600; color: var(--ink-2); font-variant-numeric: tabular-nums; }
   .card { background: var(--tip-bg); border: 2px solid transparent; border-radius: 10px; padding: 10px 6px 10px; text-align: center; cursor: pointer; font: inherit; color: var(--ink); display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; }
   .card:hover { border-color: var(--grey-light); }
@@ -83,9 +85,9 @@
 (function () {
   var R = Radar, fmt = R.fmt, f2 = function (v) { return fmt(v, 2); }, f1 = function (v) { return fmt(v, 1); };
   var sgn = function (v) { return (v > 0 ? "+" : v < 0 ? "−" : "") + f1(Math.abs(v)) + "%"; };
-  var SHORT = { "Carne bovina, primo taglio": "Carne bovina (ragù e arrosto)", "Carne suina con osso": "Carne suina (ragù)", "Stracchino o crescenza": "Stracchino",
+  var SHORT = { "Carne bovina, primo taglio": "Carne bovina", "Carne suina con osso": "Carne suina", "Stracchino o crescenza": "Stracchino",
     "Panettone industriale": "Panettone", "Gas per cucinare": "Gas per cucinare", "Pasta di semola": "Pasta", "Passata di pomodoro": "Passata",
-    "Mele Golden": "Mele", "Pane fresco": "Pane", "Parmigiano Reggiano": "Parmigiano", "Cappone": "Cappone per il brodo", "Acqua minerale": "Acqua", "Vino da tavola": "Vino" };
+    "Mele Golden": "Mele", "Pane fresco": "Pane", "Parmigiano Reggiano": "Parmigiano", "Cappone": "Cappone", "Acqua minerale": "Acqua", "Vino da tavola": "Vino" };
   var ICON = {
     "Prosciutto crudo": '<path d="M7 24c0-8 7-13 17-13 9 0 15 5 15 12 0 8-8 13-18 13-8 0-14-5-14-12z" style="fill:var(--red-4)"/><path d="M13 20c5-4 12-4 18 0" fill="none"/><path d="M35 32l7 6" fill="none"/><circle cx="43" cy="39" r="2.6" style="fill:var(--grey-5)"/>',
     "Prosciutto cotto": '<rect x="8" y="12" width="32" height="24" rx="9" style="fill:var(--red-5)"/><path d="M16 22h16M16 28h10" fill="none"/>',
@@ -106,10 +108,9 @@
     "Gas per cucinare": '<rect x="7" y="24" width="34" height="16" rx="3" style="fill:var(--grey-5)"/><path d="M24 6c5 5 7 8 4 11-1 2-3 2-4 0-3 1-5-2-3-5 1-2 3-3 3-6z" style="fill:var(--red-3)"/><path d="M14 32h20" fill="none"/>'
   };
 
-  var LABEL = { "Carne bovina, primo taglio|Ragù": "Carne bovina per il ragù", "Carne bovina, primo taglio|Arrosto": "Arrosto di manzo", "Parmigiano Reggiano|Antipasto": "Parmigiano a scaglie", "Parmigiano Reggiano|Pasta": "Parmigiano sulla pasta", "Carne suina con osso|Ragù": "Carne suina per il ragù", "Passata di pomodoro|Ragù": "Passata per il ragù", "Pasta di semola|Ragù": "Pasta", "Pane fresco|Tavola": "Pane", "Mele Golden|Frutta": "Mele", "Panettone industriale|Dolce": "Panettone", "Spumante|Brindisi": "Spumante", "Vino da tavola|Tavola": "Vino da tavola", "Acqua minerale|Tavola": "Acqua" };
-  R.loadCSV("../data/menu-natale.csv").then(function (rows) {
+    R.loadCSV("../data/menu-natale.csv").then(function (rows) {
     var P = rows.map(function (r, i) {
-      return { id: i, n: r["Prodotto"], g: r["Gruppo"], s: LABEL[r["Prodotto"] + "|" + r["Usato per"]] || SHORT[r["Prodotto"]] || r["Prodotto"], q: r["Quantità"] + " " + r["Unità"],
+      return { id: i, n: r["Prodotto"], g: r["Gruppo"], s: SHORT[r["Prodotto"]] || r["Prodotto"], dish: r["Usato per"], q: r["Quantità"] + " " + r["Unità"],
         c21: R.num(r["Costo ott 2021 (€)"]), c25: R.num(r["Costo ott 2025 (€)"]), c26: R.num(r["Costo ott 2026 (€)"]) };
     });
     var T = { c21: d3.sum(P, function (d) { return d.c21; }), c25: d3.sum(P, function (d) { return d.c25; }), c26: d3.sum(P, function (d) { return d.c26; }) };
@@ -121,7 +122,9 @@
     var courses = d3.groups(P, function (d) { return d.g; });
     var sec = d3.select("#menu").selectAll("section").data(courses).join("section").attr("class", "course");
     var hd = sec.append("h3"); hd.append("span").text(function (c) { return c[0]; }); hd.append("span").attr("class", "ct");
-    sec.append("div").attr("class", "grid").selectAll("button").data(function (c) { return c[1]; }).join("button").attr("class", "card").attr("type", "button").attr("draggable", "true").attr("aria-pressed", "false")
+    var dish = sec.selectAll(".dish").data(function (c) { return d3.groups(c[1], function (d) { return d.dish; }); }).join("div").attr("class", "dish");
+    dish.append("p").attr("class", "dn").text(function (e) { return e[0]; });
+    dish.append("div").attr("class", "grid").selectAll("button").data(function (e) { return e[1]; }).join("button").attr("class", "card").attr("type", "button").attr("draggable", "true").attr("aria-pressed", "false")
       .on("click", function (ev, d) { toggle(d.id); })
       .on("dragstart", function (ev, d) { ev.dataTransfer.setData("text/plain", String(d.id)); ev.dataTransfer.effectAllowed = "copy"; });
     var cards = d3.select("#menu").selectAll(".card");
@@ -142,7 +145,7 @@
       }
       var items = sel.map(byId), tb = d3.sum(items, function (d) { return d["c" + base]; }), t26 = d3.sum(items, function (d) { return d.c26; });
       var yb = base === "25" ? "2025" : "2021", delta = t26 - tb, pc = t26 / tb - 1;
-      body.html('<ul class="rows">' + items.map(function (d) { return '<li><span>' + d.s + ' <span class="q">' + d.q + '</span></span><span>' + f2(d.c26) + ' €</span></li>'; }).join("") + '</ul>' +
+      body.html('<ul class="rows">' + items.map(function (d) { return '<li><span>' + d.s + ' <span class="q">' + d.q + ' · ' + d.dish.toLowerCase() + '</span></span><span>' + f2(d.c26) + ' €</span></li>'; }).join("") + '</ul>' +
         '<div class="sum">Nel ' + yb + ' spendevi <b>' + f2(tb) + ' €</b><br>oggi spendi <b>' + f2(t26) + ' €</b><br><span class="d">' + (delta >= 0 ? "+" : "−") + f2(Math.abs(delta)) + ' € (' + sgn(pc * 100) + ')</span></div>');
     }
     d3.selectAll(".seg button").on("click", function () {
