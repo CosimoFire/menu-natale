@@ -158,6 +158,11 @@ header{display:flex;flex-direction:column;align-items:center;text-align:center;p
 @media (max-width:640px){header{padding:0 0 8px}.logo{position:static;order:-1;margin-bottom:6px}.scelte{gap:6px;flex-wrap:nowrap}.scelte button{font-size:14px;letter-spacing:.02em;padding:7px 8px;white-space:nowrap}}
 </style>
 <style>h2::before{content:none!important}.centro,#scoppio,#dettaglio,#pesoT,#peso,#pieghe,#dotT,#storiaB,#confrontoB,#reg{display:none!important}</style>
+<style>
+header{margin-bottom:0}.ctrl{margin:10px 0;gap:8px}footer{margin-top:12px}footer .elenco{margin:6px 0 0;font-size:12px;line-height:1.4}
+@media (max-width:420px){header svg{height:22px!important}header h1{font-size:24px!important}header p{font-size:13px!important;line-height:1.2}.ctrl{margin:6px 0;gap:6px}footer{margin-top:6px}footer .elenco{font-size:11px;line-height:1.35}}
+#puntiEsito{min-height:2.7em;margin:4px 0 0;line-height:1.35}
+</style>
 <meta name="color-scheme" content="light">
 <style>
 footer .elenco{margin:10px 0;font:italic 400 13px/1.5 'Newsreader',Georgia,serif}
@@ -458,10 +463,15 @@ function disegnaPeso(){
 }
 const corto=n=>n.replace('Trentino-Alto Adige','Trentino A.A.').replace('Friuli-Venezia Giulia','Friuli V.G.');
 function disegnaPunti(){
- const s=stretto(), ragu=st.m==='ragu', voci=vociScoppio();
+ let H=window.__alto||500;
+ for(let k=0;k<6;k++){window.__alto=H;disegnaPuntiBase();const d=800-Math.ceil(document.body.getBoundingClientRect().height);
+  if(Math.abs(d)<2)break;const n=Math.max(340,Math.min(760,H+d));if(n===H)break;H=n;}
+}
+function disegnaPuntiBase(){
+ const s=$('.wrap').clientWidth<500, ragu=st.m==='ragu', voci=vociScoppio();
  const V=D.reg.map((n,p)=>({p,n,t:conto(voci,p).t,nome:corto(n)+(D.sola[n]?'*':'')})), it=conto(voci,-1).t;
  $('#dotS').textContent=`Ogni ${ragu?'pentolina':'forchetta'} è una regione, messa in fila secondo la spesa: rosso sopra la media italiana, blu sotto. Tocca una regione per leggere quanto si scosta dalla media. * una sola città rilevata.`;
- const e=$('#punti'), W=s?420:880;
+ const e=$('#punti'), W=Math.round(e.getBoundingClientRect().width)||340;
  // scala con estremi tondi
  let mn=Math.min(it,...V.map(d=>d.t)), mx=Math.max(it,...V.map(d=>d.t)); if(mx-mn<.01){mn-=1;mx+=1}
  const grezzo=(mx-mn)/5, dieci=10**Math.floor(Math.log10(grezzo)), passo=[1,2,5,10].map(k=>k*dieci).find(v=>v>=grezzo);
@@ -472,11 +482,12 @@ function disegnaPunti(){
   ?`<circle cx="0" cy="-11" r="2.6" fill="${col}"/><rect x="-14" y="-8" width="28" height="4" rx="2" fill="${col}"/><path d="M-12 -3H12V7Q12 12 7 12H-7Q-12 12 -12 7Z" fill="${col}"/><path d="M-12 0H-17M12 0H17" stroke="${col}" stroke-width="2.6" stroke-linecap="round"/>`
   :`<path d="M-5.6 -17V-7M-1.9 -17V-7M1.9 -17V-7M5.6 -17V-7" stroke="${col}" stroke-width="2.1" stroke-linecap="round"/><path d="M-6.6 -8H6.6V-5Q6.6 1 2.1 3.2V15Q2.1 17.5 0 17.5Q-2.1 17.5 -2.1 15V3.2Q-6.6 1 -6.6 -5Z" fill="${col}"/>`;
  // sciame: ogni regione occupa un riquadro (simbolo, nome, spesa) che non tocca gli altri
- const alto=58, messi=[], libero=(x,y,w)=>messi.every(m=>Math.abs(m.x-x)>=(m.w+w)/2||Math.abs(m.y-y)>=alto);
- const H0=s?900:0, su=40, pos=v=>s?su+(hi-v)/(hi-lo)*(H0-2*su):46+(v-lo)/(hi-lo)*(W-92);
+ const alto=s&&document.documentElement.clientWidth<350?50:58, messi=[], libero=(x,y,w)=>messi.every(m=>Math.abs(m.x-x)>=(m.w+w)/2||Math.abs(m.y-y)>=(m.h||alto));
+ const H0=s?(window.__alto||500):0, su=40, pos=v=>s?su+(hi-v)/(hi-lo)*(H0-2*su):46+(v-lo)/(hi-lo)*(W-92);
+ if(s)messi.push({x:W-52,w:104,y:pos(it)-17,h:36});
  for(const d of V.slice().sort((a,b)=>s?b.t-a.t:a.t-b.t)){
   d.w=Math.max(46,d.nome.length*5.7+8);
-  if(s){const cx=236, y0=pos(d.t); let fatto=false;
+  if(s){const cx=(44+W)/2, y0=pos(d.t); let fatto=false;
    for(let dy=0;!fatto;dy+=4) for(let k=0;k<=34&&!fatto;k++){const x=cx+(k%2?1:-1)*Math.ceil(k/2)*11;
     if(x-d.w/2>=46&&x+d.w/2<=W-2&&libero(x,y0+dy,d.w)){d.x=x;d.y=y0+dy;fatto=true}}
   }else{const x=pos(d.t);
@@ -489,8 +500,8 @@ function disegnaPunti(){
   for(const v of tacche) o+=`<path d="M42 ${pos(v)}H${W}" stroke="#e4e1da" stroke-width="1"/>`+txt(38,pos(v)+4,soldi(v),11,500,'#77746c','end');
   o+=`<path d="M42 ${pos(it)}H${W}" stroke="#2a2724" stroke-width="1.2" stroke-dasharray="4 4"/>`+txt(W-2,pos(it)-5,`Italia ${eur(it)}`,12,700,'#2a2724','end');
  }else{
-  const su2=Math.min(...V.map(d=>d.y)), giu=Math.max(...V.map(d=>d.y)), sposta=30-su2+24;
-  V.forEach(d=>d.y+=sposta); H=giu+sposta+74;
+  const su2=Math.min(...V.map(d=>d.y)), giu=Math.max(...V.map(d=>d.y)), voluta=window.__alto||0, stira=giu>su2?Math.max(1,Math.min(1.7,(voluta-128)/(giu-su2))):1;
+  const vuoto=Math.max(0,voluta-128-(giu-su2)*stira)/2;V.forEach(d=>d.y=54+vuoto+(d.y-su2)*stira); H=Math.max(voluta,(giu-su2)*stira+128);
   for(const v of tacche) o+=`<path d="M${pos(v)} 22V${H-26}" stroke="#e4e1da" stroke-width="1"/>`+txt(pos(v),H-8,soldi(v),12,500,'#77746c','middle');
   o+=`<path d="M${pos(it)} 18V${H-26}" stroke="#2a2724" stroke-width="1.2" stroke-dasharray="4 4"/>`+txt(pos(it),12,`Italia ${eur(it)}`,12.5,700,'#2a2724','middle');
  }
@@ -592,6 +603,10 @@ function avvia(d){
 }
 document.fonts?.ready.then(()=>setTimeout(aggiorna,60));
 window.claude?.hot?.ready?window.claude.hot.ready(avvia):avvia(window.claude?.hot?.data??{});
+</script>
+<script>
+(function(){let t;const poi=()=>{clearTimeout(t);t=setTimeout(disegnaPunti,80)};
+window.addEventListener('resize',poi);window.addEventListener('load',poi);if(document.fonts)document.fonts.ready.then(poi);poi();})();
 </script>
 <script>
 (function(){if(window.parent===window)return;var t;

@@ -158,6 +158,12 @@ header{display:flex;flex-direction:column;align-items:center;text-align:center;p
 @media (max-width:640px){header{padding:0 0 8px}.logo{position:static;order:-1;margin-bottom:6px}.scelte{gap:6px;flex-wrap:nowrap}.scelte button{font-size:14px;letter-spacing:.02em;padding:7px 8px;white-space:nowrap}}
 </style>
 <style>h2::before{content:none!important}.centro,#scoppio,#dettaglio,#pesoT,#peso,#pieghe,#dotT,#dotS,#punti,#storiaB,#reg,#confrontoB h2{display:none!important}</style>
+<style>
+header{margin-bottom:0}.ctrl{margin:10px 0;gap:8px}footer{margin-top:12px}footer .elenco{margin:6px 0 0;font-size:12px;line-height:1.4}
+@media (max-width:420px){header svg{height:22px!important}header h1{font-size:24px!important}header p{font-size:13px!important;line-height:1.2}.ctrl{margin:6px 0;gap:6px}footer{margin-top:6px}footer .elenco{font-size:11px;line-height:1.35}}
+#confrontoL{min-height:2.7em;margin:4px 0;line-height:1.35}
+#confrontoN{min-height:2.7em;line-height:1.35}
+</style>
 <meta name="color-scheme" content="light">
 <style>
 footer .elenco{margin:10px 0;font:italic 400 13px/1.5 'Newsreader',Georgia,serif}
@@ -520,6 +526,11 @@ function disegnaStoria(){
 }
 let nominali=true;
 function disegnaConfronto(){
+ let H=window.__alto||360;
+ for(let k=0;k<6;k++){window.__alto=H;disegnaConfrontoBase();const d=700-Math.ceil(document.body.getBoundingClientRect().height);
+  if(Math.abs(d)<2)break;const n=Math.max(240,Math.min(520,H+d));if(n===H)break;H=n;}
+}
+function disegnaConfrontoBase(){
  const box=$('#confrontoB'); box.hidden=st.m!=='vigilia'; if(box.hidden)return;
  const s=stretto(), anni=Array.from({length:31},(_,i)=>1996+i);
  $$('#modo button').forEach(b=>{b.setAttribute('aria-pressed',(b.dataset.nom==='1')===nominali);b.onclick=()=>{nominali=b.dataset.nom==='1';disegnaConfronto()}});
@@ -527,7 +538,7 @@ function disegnaConfronto(){
  const L2=[['vigilia','Cena della Vigilia','Cena','#bf3d37'],['pranzo','Pranzo di Natale','Pranzo','#243268']].map(([m,nome,corto,col])=>{
   const voci=tutte(m);
   return {nome,corto,col,v:anni.map((a,i)=>a===2026?conto(voci,-1).t:voci.reduce((t,[n,q])=>t+q*D.storia[n][i],0)/(nominali?1:D.gen[i]))};});
- const W=s?420:880, H=s?320:360, L=44, R=s?70:150, T=14, B=28;
+ const W=Math.round($('#confronto').getBoundingClientRect().width)||340, H=window.__alto||360, L=44, R=s?70:150, T=14, B=28;
  const tutti=L2.flatMap(l=>l.v), lo=Math.floor((Math.min(...tutti)-10)/20)*20, hi=Math.ceil((Math.max(...tutti)+10)/20)*20;
  const x=i=>L+i*(W-L-R)/30, y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
  let o='';
@@ -587,6 +598,10 @@ function avvia(d){
 }
 document.fonts?.ready.then(()=>setTimeout(aggiorna,60));
 window.claude?.hot?.ready?window.claude.hot.ready(avvia):avvia(window.claude?.hot?.data??{});
+</script>
+<script>
+(function(){let t;const poi=()=>{clearTimeout(t);t=setTimeout(disegnaConfronto,80)};
+window.addEventListener('resize',poi);window.addEventListener('load',poi);if(document.fonts)document.fonts.ready.then(poi);poi();})();
 </script>
 <script>
 (function(){if(window.parent===window)return;var t;
