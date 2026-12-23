@@ -159,6 +159,14 @@ header{display:flex;flex-direction:column;align-items:center;text-align:center;p
 </style>
 <style>h2::before{content:none!important}#menu button[data-m=ragu],#sim,#esploso .centro,#scoppio,#pesoT,#dotT,#dotS,#punti,#storiaB,#confrontoB{display:none!important}</style>
 <style>.cerca{font:700 15px/1 'Barlow Condensed','Libre Franklin',sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#2a2724;margin-bottom:-6px;cursor:pointer}</style>
+<style>
+#tovaglia{position:relative}
+#tovaglia #dettaglio:not([hidden]){position:absolute;inset:0;overflow:auto;background:#fff;margin:0;padding:8px 10px;border:1px solid #2a2724;box-sizing:border-box;z-index:2}
+#dettaglio .chiudi{float:right;cursor:pointer;background:#2a2724;color:#fff;border:0;padding:6px 10px;font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase}
+header{margin-bottom:0}.ctrl{margin:10px 0;gap:8px}footer{margin-top:12px}footer .elenco{margin:6px 0 0;font-size:12px;line-height:1.4}
+#pesoTot{margin:4px 0}
+@media (max-width:420px){header svg{height:22px!important}header h1{font-size:24px!important}header p{font-size:13px!important;line-height:1.2}.ctrl{margin:6px 0;gap:6px}#pieghe{font-size:11px!important;line-height:1.3;margin:4px 0!important;gap:2px 8px!important}footer{margin-top:6px}footer .elenco{font-size:11px;line-height:1.35}}
+</style>
 <meta name="color-scheme" content="light">
 <style>
 footer .elenco{margin:10px 0;font:italic 400 13px/1.5 'Newsreader',Georgia,serif}
@@ -372,7 +380,7 @@ function applicaFuoco(){
  svg.classList.toggle('fuoco',!!st.fuoco&&!st.composto);
  svg.querySelectorAll('.strato,.richiamo').forEach(e=>e.classList.toggle('acceso',e.dataset.k===st.fuoco));
  const x=st.m!=='ragu'&&D.menus[st.m].piatti.find(x=>x.titolo===st.fuoco), d=$('#dettaglio');
- d.hidden=!x; if(x) d.innerHTML=tabellaPiatto(x,conto(x.voci,st.p));
+ d.hidden=!x; if(x){d.innerHTML='<button type="button" class="chiudi">Chiudi ✕</button>'+tabellaPiatto(x,conto(x.voci,st.p));d.querySelector('.chiudi').onclick=()=>{st.fuoco=null;applicaFuoco()};d.scrollTop=0}
 }
 function accendi(k){st.fuoco=st.fuoco===k?null:k;applicaFuoco()}
 function tabellaPiatto(x,c){
@@ -425,11 +433,16 @@ function righeDi(t,largo,corpo){ // va a capo tra le parole; null se non ci sta 
  return r.length<=2&&r[0]?r:null;
 }
 function disegnaPeso(){
+ let H=window.__alto||380;
+ for(let k=0;k<5;k++){window.__alto=H;disegnaTela();const d=800-Math.ceil(document.body.getBoundingClientRect().height);
+  if(Math.abs(d)<2)break;H=Math.max(230,Math.min(520,H+d));}
+}
+function disegnaTela(){
  const s=stretto(), ragu=st.m==='ragu';
  const L=(ragu?RAGU.filter(([k])=>mie(k)>0).map(([k])=>({k,sopra:'',nome:info(k).nome,c:conto(parti(k,mie(k)),st.p).t,col:COL[k]}))
    :D.menus[st.m].piatti.map(x=>({k:x.titolo,sopra:portata(x.titolo),nome:portata(x.titolo)==='Frutta'?x.voci.map((v,k)=>k?D.items[v[0]].nome.toLowerCase():D.items[v[0]].nome).join(' e '):portata(x.titolo)==='Bevande'?'Vino, spumante, acqua, caffè':x.breve,c:conto(x.voci,st.p).t,col:TINTA[portata(x.titolo)]})))
   .sort((a,b)=>b.c-a.c);
- const T=L.reduce((a,b)=>a+b.c,0), W=s?420:880, H=s?540:440, M=s?9:13, e=$('#peso');
+ const T=L.reduce((a,b)=>a+b.c,0), e=$('#peso'), W=Math.round(e.getBoundingClientRect().width)||320, H=window.__alto||380, M=9;
  e.setAttribute('viewBox',`0 0 ${W} ${H}`);
  let o=`<defs><pattern id="quadretti" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#fff"/><rect width="5" height="10" fill="#bf3d37" opacity=".2"/><rect width="10" height="5" fill="#bf3d37" opacity=".2"/></pattern>
   <pattern id="trama" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 2H8M2 0V8" stroke="#fff" stroke-width="1" opacity=".35"/></pattern></defs>
@@ -456,7 +469,7 @@ function disegnaPeso(){
  $('#pesoTot').textContent=`In tutto ${eur(T)} per 6 persone ${inA(st.p)}. Tocca un riquadro per vedere gli ingredienti.`;
  e.setAttribute('aria-label',L.map(x=>`${x.sopra?x.sopra+', ':''}${x.nome} ${eur(x.c)}`).join('; '));
  $('#pieghe').innerHTML=fuori.map(c=>`<span><i style="background:${c.col}"></i>${c.sopra?c.sopra+': ':''}${c.nome} <b>${eur(c.c)}</b></span>`).join('');
- e.querySelectorAll('.mattonella').forEach(g=>{const f=()=>{st.fuoco=g.dataset.k;applicaFuoco();$('#dettaglio').scrollIntoView({behavior:'smooth',block:'nearest'})};g.onclick=f;g.onkeydown=k=>{if(k.key==='Enter')f()}});
+ e.querySelectorAll('.mattonella').forEach(g=>{const f=()=>{st.fuoco=g.dataset.k;applicaFuoco()};g.onclick=f;g.onkeydown=k=>{if(k.key==='Enter')f()}});
 }
 const corto=n=>n.replace('Trentino-Alto Adige','Trentino A.A.').replace('Friuli-Venezia Giulia','Friuli V.G.');
 function disegnaPunti(){
@@ -589,6 +602,11 @@ function avvia(d){
 }
 document.fonts?.ready.then(()=>setTimeout(aggiorna,60));
 window.claude?.hot?.ready?window.claude.hot.ready(avvia):avvia(window.claude?.hot?.data??{});
+</script>
+<script>
+(function(){const peso=document.getElementById('peso'),box=document.createElement('div');box.id='tovaglia';peso.before(box);box.append(peso,document.getElementById('dettaglio'));
+let t;const poi=()=>{clearTimeout(t);t=setTimeout(disegnaPeso,80)};
+window.addEventListener('resize',poi);window.addEventListener('load',poi);if(document.fonts)document.fonts.ready.then(poi);poi();})();
 </script>
 <script>
 (function(){if(window.parent===window)return;var t;
